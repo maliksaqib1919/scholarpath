@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Building2,
   Compass,
   FileText,
   GitCompare,
@@ -77,6 +78,12 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
       active:
         pathname.startsWith("/dashboard") ||
         pathname.startsWith("/scholarships"),
+    },
+    {
+      href: "/universities",
+      label: "Colleges & ROI",
+      icon: Building2,
+      active: pathname.startsWith("/universities"),
     },
     {
       href: "/compare",

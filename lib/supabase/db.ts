@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import scholarshipsSeed from "@/data/scholarships.json";
+import universitiesSeed from "@/data/universities.json";
 import { DEFAULT_EXAM_REQUIREMENTS } from "@/lib/exam-matcher";
 import type {
   AiRoadmapMilestone,
@@ -20,6 +21,7 @@ import type {
   ScholarshipType,
   StepGuidance,
   StudentProfile,
+  University,
   UserShortlistEntry,
 } from "@/lib/types";
 
@@ -721,4 +723,66 @@ export async function removeShortlist(
     .eq("scholarship_id", scholarshipId);
 
   return { error: error ? error.message : null };
+}
+
+export async function fetchUniversities(
+  supabase: SupabaseClient
+): Promise<{ universities: University[]; fromFallback: boolean }> {
+  try {
+    const { data, error } = await supabase
+      .from("universities")
+      .select("*")
+      .order("qs_rank_num", { ascending: true });
+
+    if (!error && data && data.length > 0) {
+      return {
+        universities: data.map((row) => {
+          const r = row as Row;
+          return {
+            id: String(r.id),
+            slug: String(r.slug),
+            name: String(r.name),
+            country: String(r.country),
+            city: String(r.city),
+            official_website: String(r.official_website),
+            qs_world_ranking: String(r.qs_world_ranking),
+            qs_rank_num: Number(r.qs_rank_num ?? 999),
+            subject_ranking: String(r.subject_ranking),
+            acceptance_rate: String(r.acceptance_rate),
+            tuition_fee_range: String(r.tuition_fee_range),
+            is_low_tuition: Boolean(r.is_low_tuition),
+            avg_starting_package: String(r.avg_starting_package),
+            avg_package_inr_lakhs: Number(r.avg_package_inr_lakhs ?? 40),
+            placement_rate: String(r.placement_rate),
+            top_recruiters: parseJsonField<string[]>(r.top_recruiters, []),
+            min_gpa_percent: Number(r.min_gpa_percent ?? 70),
+            degree_levels: parseJsonField<DegreeLevel[]>(r.degree_levels, [
+              "UG",
+              "PG",
+            ]),
+            exam_requirements: parseJsonField(r.exam_requirements, {
+              ielts_min: 6.5,
+              toefl_min: 90,
+              sat_min: null,
+              gre_min: null,
+              cents_min: null,
+              notes: "",
+            }),
+            linked_scholarships: parseJsonField<string[]>(
+              r.linked_scholarships,
+              []
+            ),
+          };
+        }),
+        fromFallback: false,
+      };
+    }
+  } catch {
+    // Fallback to local universities dataset
+  }
+
+  return {
+    universities: universitiesSeed as University[],
+    fromFallback: true,
+  };
 }

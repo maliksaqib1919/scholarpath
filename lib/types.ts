@@ -211,3 +211,47 @@ export interface UserShortlistEntry {
   completedSteps: Record<string, boolean>;
   aiRoadmap?: AiRoadmapMilestone[] | null;
 }
+
+export type UniversityChanceCategory = "SAFE" | "TARGET" | "DREAM";
+
+export interface UniversityExamRequirements {
+  ielts_min: number | null;
+  toefl_min: number | null;
+  sat_min: number | null;
+  gre_min: number | null;
+  cents_min: number | null;
+  notes: string;
+}
+
+export interface University {
+  id: string;
+  slug: string;
+  name: string;
+  country: string;
+  city: string;
+  official_website: string;
+  qs_world_ranking: string;
+  qs_rank_num: number;
+  subject_ranking: string;
+  acceptance_rate: string;
+  tuition_fee_range: string;
+  is_low_tuition: boolean;
+  avg_starting_package: string;
+  avg_package_inr_lakhs: number;
+  placement_rate: string;
+  top_recruiters: string[];
+  min_gpa_percent: number;
+  degree_levels: DegreeLevel[];
+  exam_requirements: UniversityExamRequirements;
+  linked_scholarships: string[];
+}
+
+export interface UniversityMatchResult {
+  university: University;
+  admissionChance: number;
+  category: UniversityChanceCategory;
+  categoryLabel: string;
+  matchHighlights: string[];
+  examStatusText: string;
+}
+

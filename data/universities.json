@@ -1,0 +1,1978 @@
+[
+  {
+    "id": "tu-munich",
+    "slug": "tu-munich",
+    "name": "Technical University of Munich (TUM)",
+    "country": "Germany",
+    "city": "Munich",
+    "official_website": "https://www.tum.de/en/",
+    "qs_world_ranking": "#28 QS World",
+    "qs_rank_num": 28,
+    "subject_ranking": "#19 CS & Engineering",
+    "acceptance_rate": "~12–18%",
+    "tuition_fee_range": "€0 – €3,000/sem (Non-EU fee / Waiver) (~₹0–₹2.7L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€62,000 – €78,000 / yr (~₹57L–₹71L)",
+    "avg_package_inr_lakhs": 64,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "BMW Group",
+      "Siemens",
+      "Google Munich",
+      "SAP",
+      "Allianz"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 88,
+      "sat_min": null,
+      "gre_min": 312,
+      "cents_min": null,
+      "notes": "APS India mandatory; GATE/GRE boosts MSc CS/Data Engineering."
+    },
+    "linked_scholarships": [
+      "daad-epos-pg",
+      "deutschlandstipendium-ug",
+      "daad-doctoral-phd"
+    ]
+  },
+  {
+    "id": "rwth-aachen",
+    "slug": "rwth-aachen",
+    "name": "RWTH Aachen University",
+    "country": "Germany",
+    "city": "Aachen",
+    "official_website": "https://www.rwth-aachen.de/",
+    "qs_world_ranking": "#99 QS World",
+    "qs_rank_num": 99,
+    "subject_ranking": "#42 Engineering & Tech",
+    "acceptance_rate": "~18–25%",
+    "tuition_fee_range": "€0 tuition (~€300/sem social fee · ~₹28k)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€56,000 – €70,000 / yr (~₹51L–₹64L)",
+    "avg_package_inr_lakhs": 58,
+    "placement_rate": "92% within 6 months",
+    "top_recruiters": [
+      "Bosch",
+      "Mercedes-Benz",
+      "Ford Europe",
+      "Infineon",
+      "Accenture"
+    ],
+    "min_gpa_percent": 75,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": 310,
+      "cents_min": null,
+      "notes": "APS India + GRE required for select English MSc tracks."
+    },
+    "linked_scholarships": [
+      "daad-epos-pg",
+      "deutschlandstipendium-ug",
+      "daad-doctoral-phd"
+    ]
+  },
+  {
+    "id": "kit-karlsruhe",
+    "slug": "kit-karlsruhe",
+    "name": "Karlsruhe Institute of Technology (KIT)",
+    "country": "Germany",
+    "city": "Karlsruhe",
+    "official_website": "https://www.kit.edu/english/",
+    "qs_world_ranking": "#102 QS World",
+    "qs_rank_num": 102,
+    "subject_ranking": "#45 Computer Science",
+    "acceptance_rate": "~20–28%",
+    "tuition_fee_range": "€1,500/sem Baden-Württemberg (~₹1.38L/sem)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€55,000 – €68,000 / yr (~₹50L–₹62L)",
+    "avg_package_inr_lakhs": 56,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "SAP",
+      "Bosch",
+      "Porsche",
+      "Daimler Truck",
+      "IBM Germany"
+    ],
+    "min_gpa_percent": 72,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "APS India required; strong BTech math/CS credits needed."
+    },
+    "linked_scholarships": [
+      "daad-epos-pg",
+      "deutschlandstipendium-ug",
+      "daad-doctoral-phd"
+    ]
+  },
+  {
+    "id": "lmu-munich",
+    "slug": "lmu-munich",
+    "name": "LMU Munich (Ludwig-Maximilians-Universität)",
+    "country": "Germany",
+    "city": "Munich",
+    "official_website": "https://www.lmu.de/en/",
+    "qs_world_ranking": "#59 QS World",
+    "qs_rank_num": 59,
+    "subject_ranking": "#38 Data Science & Sciences",
+    "acceptance_rate": "~18–25%",
+    "tuition_fee_range": "€0 tuition (~€85/sem union fee · ~₹8k)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€54,000 – €68,000 / yr (~₹49L–₹62L)",
+    "avg_package_inr_lakhs": 55,
+    "placement_rate": "89% within 6 months",
+    "top_recruiters": [
+      "Munich Re",
+      "Siemens",
+      "Roche",
+      "BCG",
+      "Microsoft Germany"
+    ],
+    "min_gpa_percent": 75,
+    "degree_levels": [
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "APS India mandatory; English MSc Data Science & Economics available."
+    },
+    "linked_scholarships": [
+      "daad-epos-pg",
+      "heinrich-boll-pg",
+      "daad-doctoral-phd"
+    ]
+  },
+  {
+    "id": "tu-berlin",
+    "slug": "tu-berlin",
+    "name": "Technical University of Berlin",
+    "country": "Germany",
+    "city": "Berlin",
+    "official_website": "https://www.tu.berlin/en/",
+    "qs_world_ranking": "#147 QS World",
+    "qs_rank_num": 147,
+    "subject_ranking": "#52 CS & Information Systems",
+    "acceptance_rate": "~22–30%",
+    "tuition_fee_range": "€0 tuition (~€315/sem transit pass · ~₹29k)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€52,000 – €66,000 / yr (~₹48L–₹60L)",
+    "avg_package_inr_lakhs": 54,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "SAP Berlin",
+      "Zalando",
+      "Delivery Hero",
+      "Amazon Berlin",
+      "Tesla Gigafactory"
+    ],
+    "min_gpa_percent": 70,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 88,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "APS India + uni-assist verification required."
+    },
+    "linked_scholarships": [
+      "daad-epos-pg",
+      "heinrich-boll-pg",
+      "daad-doctoral-phd"
+    ]
+  },
+  {
+    "id": "sapienza-rome",
+    "slug": "sapienza-rome",
+    "name": "Sapienza University of Rome",
+    "country": "Italy",
+    "city": "Rome",
+    "official_website": "https://www.uniroma1.it/en/",
+    "qs_world_ranking": "#132 QS World",
+    "qs_rank_num": 132,
+    "subject_ranking": "#48 AI, CS & Engineering",
+    "acceptance_rate": "~25–35%",
+    "tuition_fee_range": "€0 – €1,000/yr (DSU 100% Waiver · ~₹0–₹92k)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€34,000 – €46,000 / yr (~₹31L–₹42L)",
+    "avg_package_inr_lakhs": 36,
+    "placement_rate": "86% within 6 months",
+    "top_recruiters": [
+      "Leonardo",
+      "Enel",
+      "Accenture Italy",
+      "Reply",
+      "STMicroelectronics"
+    ],
+    "min_gpa_percent": 60,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 80,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": 35,
+      "notes": "CEnT-S mandatory for English CS/AI UG; DSU need-based covers tuition + ~€7,000/yr."
+    },
+    "linked_scholarships": [
+      "lazio-disco-dsu",
+      "lazio-disco-dsu-pg"
+    ]
+  },
+  {
+    "id": "polimi-milan",
+    "slug": "polimi-milan",
+    "name": "Politecnico di Milano",
+    "country": "Italy",
+    "city": "Milan",
+    "official_website": "https://www.polimi.it/en/",
+    "qs_world_ranking": "#111 QS World",
+    "qs_rank_num": 111,
+    "subject_ranking": "#23 Engineering & Design",
+    "acceptance_rate": "~20–28%",
+    "tuition_fee_range": "€3,900/yr (100% Merit/DSU Waiver · ~₹0–₹3.6L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€38,000 – €52,000 / yr (~₹35L–₹48L)",
+    "avg_package_inr_lakhs": 41,
+    "placement_rate": "93% within 6 months",
+    "top_recruiters": [
+      "Pirelli",
+      "Ferrari",
+      "Bending Spoons",
+      "Amazon Milan",
+      "Eni"
+    ],
+    "min_gpa_percent": 75,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 78,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "IELTS 6.0+ mandatory; early Nov–Feb call gives best merit scholarship odds."
+    },
+    "linked_scholarships": [
+      "polimi-merit-pg-italy",
+      "invest-your-talent-italy"
+    ]
+  },
+  {
+    "id": "university-of-padua",
+    "slug": "university-of-padua",
+    "name": "University of Padua",
+    "country": "Italy",
+    "city": "Padua",
+    "official_website": "https://www.unipd.it/en/",
+    "qs_world_ranking": "#236 QS World",
+    "qs_rank_num": 236,
+    "subject_ranking": "#95 Information Engineering",
+    "acceptance_rate": "~28–38%",
+    "tuition_fee_range": "€2,700/yr (100% Excellence Waiver · ~₹0–₹2.5L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€34,000 – €44,000 / yr (~₹31L–₹40L)",
+    "avg_package_inr_lakhs": 35,
+    "placement_rate": "88% within 6 months",
+    "top_recruiters": [
+      "Reply",
+      "Generali",
+      "Infineon Italy",
+      "Zucchetti",
+      "Luxottica"
+    ],
+    "min_gpa_percent": 70,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 80,
+      "sat_min": 1200,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "TOLC / SAT + IELTS 6.0 for English UG; generous €8,000/yr Excellence grant."
+    },
+    "linked_scholarships": [
+      "padua-excellence-ug",
+      "invest-your-talent-italy"
+    ]
+  },
+  {
+    "id": "university-of-bologna",
+    "slug": "university-of-bologna",
+    "name": "University of Bologna",
+    "country": "Italy",
+    "city": "Bologna",
+    "official_website": "https://www.unibo.it/en/",
+    "qs_world_ranking": "#133 QS World",
+    "qs_rank_num": 133,
+    "subject_ranking": "#65 Economics & CS",
+    "acceptance_rate": "~25–35%",
+    "tuition_fee_range": "€2,000–€3,500/yr (ER.GO Waiver · ~₹0–₹3.2L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€35,000 – €46,000 / yr (~₹32L–₹42L)",
+    "avg_package_inr_lakhs": 37,
+    "placement_rate": "87% within 6 months",
+    "top_recruiters": [
+      "Ferrari",
+      "Lamborghini",
+      "UniCredit",
+      "IMA Group",
+      "Accenture"
+    ],
+    "min_gpa_percent": 70,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 80,
+      "sat_min": 1220,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "SAT or TOLC required for UG; ER.GO regional DSU grant available."
+    },
+    "linked_scholarships": [
+      "invest-your-talent-italy",
+      "padua-excellence-ug"
+    ]
+  },
+  {
+    "id": "bocconi-milan",
+    "slug": "bocconi-milan",
+    "name": "Bocconi University",
+    "country": "Italy",
+    "city": "Milan",
+    "official_website": "https://www.unibocconi.eu/",
+    "qs_world_ranking": "#340 QS World",
+    "qs_rank_num": 340,
+    "subject_ranking": "#7 Business & Finance",
+    "acceptance_rate": "~15–22%",
+    "tuition_fee_range": "€16,500/yr (Up to 100% Aid · ~₹0–₹15L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€50,000 – €68,000 / yr (~₹46L–₹62L)",
+    "avg_package_inr_lakhs": 54,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "Goldman Sachs",
+      "McKinsey",
+      "J.P. Morgan",
+      "Bain",
+      "BCG"
+    ],
+    "min_gpa_percent": 82,
+    "degree_levels": [
+      "UG",
+      "PG"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 88,
+      "sat_min": 1380,
+      "gre_min": 315,
+      "cents_min": null,
+      "notes": "SAT 1380+ or Bocconi Test for UG; Bocconi4Access covers tuition + dorm."
+    },
+    "linked_scholarships": [
+      "bocconi-need-merit-ug"
+    ]
+  },
+  {
+    "id": "ip-paris",
+    "slug": "ip-paris",
+    "name": "Institut Polytechnique de Paris (École Polytechnique)",
+    "country": "France",
+    "city": "Palaiseau / Paris",
+    "official_website": "https://www.ip-paris.fr/en",
+    "qs_world_ranking": "#46 QS World",
+    "qs_rank_num": 46,
+    "subject_ranking": "#21 CS, Math & Engineering",
+    "acceptance_rate": "~10–16%",
+    "tuition_fee_range": "€12,000–€18,000/yr (Eiffel/Charpak Waiver)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€55,000 – €72,000 / yr (~₹50L–₹66L)",
+    "avg_package_inr_lakhs": 58,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "Mistral AI",
+      "TotalEnergies",
+      "Thales",
+      "BNP Paribas",
+      "Google Paris"
+    ],
+    "min_gpa_percent": 80,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": 1400,
+      "gre_min": 315,
+      "cents_min": null,
+      "notes": "Campus France + strong math/programming rigor."
+    },
+    "linked_scholarships": [
+      "eiffel-excellence-pg",
+      "charpak-masters-india",
+      "eiffel-excellence-phd"
+    ]
+  },
+  {
+    "id": "sorbonne-university",
+    "slug": "sorbonne-university",
+    "name": "Sorbonne University",
+    "country": "France",
+    "city": "Paris",
+    "official_website": "https://www.sorbonne-university.fr/en",
+    "qs_world_ranking": "#63 QS World",
+    "qs_rank_num": 63,
+    "subject_ranking": "#36 Sciences & AI",
+    "acceptance_rate": "~20–28%",
+    "tuition_fee_range": "€2,850–€3,879/yr (Exemption possible · ~₹2.6L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€46,000 – €60,000 / yr (~₹42L–₹55L)",
+    "avg_package_inr_lakhs": 48,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "Dassault Systèmes",
+      "Orange",
+      "Capgemini",
+      "INRIA",
+      "Sanofi"
+    ],
+    "min_gpa_percent": 72,
+    "degree_levels": [
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 88,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Campus France Etudes en France portal required for India."
+    },
+    "linked_scholarships": [
+      "eiffel-excellence-pg",
+      "charpak-masters-india",
+      "eiffel-excellence-phd"
+    ]
+  },
+  {
+    "id": "sciences-po-paris",
+    "slug": "sciences-po-paris",
+    "name": "Sciences Po Paris",
+    "country": "France",
+    "city": "Paris",
+    "official_website": "https://www.sciencespo.fr/en/",
+    "qs_world_ranking": "#242 QS World",
+    "qs_rank_num": 242,
+    "subject_ranking": "#2 Politics & Intl Studies",
+    "acceptance_rate": "~14–20%",
+    "tuition_fee_range": "€14,720–€20,380/yr (Boutmy Grant · ~₹13L–₹18L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€48,000 – €64,000 / yr (~₹44L–₹59L)",
+    "avg_package_inr_lakhs": 51,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "OECD",
+      "UNESCO",
+      "McKinsey Paris",
+      "BNP Paribas",
+      "Deloitte"
+    ],
+    "min_gpa_percent": 80,
+    "degree_levels": [
+      "UG",
+      "PG"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 100,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Émile Boutmy scholarship combines merit + need for non-EU students."
+    },
+    "linked_scholarships": [
+      "emile-boutmy-ug",
+      "eiffel-excellence-pg",
+      "charpak-masters-india"
+    ]
+  },
+  {
+    "id": "psl-paris",
+    "slug": "psl-paris",
+    "name": "Université PSL (Paris Sciences et Lettres)",
+    "country": "France",
+    "city": "Paris",
+    "official_website": "https://psl.eu/en",
+    "qs_world_ranking": "#24 QS World",
+    "qs_rank_num": 24,
+    "subject_ranking": "#29 Math, AI & Sciences",
+    "acceptance_rate": "~12–18%",
+    "tuition_fee_range": "€2,850–€3,879/yr (Public Tier · ~₹2.6L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€50,000 – €65,000 / yr (~₹46L–₹60L)",
+    "avg_package_inr_lakhs": 53,
+    "placement_rate": "92% within 6 months",
+    "top_recruiters": [
+      "CNRS",
+      "Criteo",
+      "AXA",
+      "L'Oréal",
+      "Airbus"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Top French research university eligible for Eiffel & Charpak."
+    },
+    "linked_scholarships": [
+      "eiffel-excellence-pg",
+      "charpak-masters-india",
+      "eiffel-excellence-phd"
+    ]
+  },
+  {
+    "id": "tu-delft",
+    "slug": "tu-delft",
+    "name": "Delft University of Technology (TU Delft)",
+    "country": "Netherlands",
+    "city": "Delft",
+    "official_website": "https://www.tudelft.nl/en/",
+    "qs_world_ranking": "#49 QS World",
+    "qs_rank_num": 49,
+    "subject_ranking": "#15 Engineering & Tech",
+    "acceptance_rate": "~18–26%",
+    "tuition_fee_range": "€16,500–€21,500/yr (~₹15L–₹20L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€54,000 – €68,000 / yr (~₹49L–₹62L)",
+    "avg_package_inr_lakhs": 55,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "ASML",
+      "Shell",
+      "Philips",
+      "Booking.com",
+      "Adyen"
+    ],
+    "min_gpa_percent": 80,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": 312,
+      "cents_min": null,
+      "notes": "GRE required for select MSc; Dec 1 deadline for Van Effen full scholarship."
+    },
+    "linked_scholarships": [
+      "tu-delft-justus-van-effen-pg",
+      "nl-scholarship-ug"
+    ]
+  },
+  {
+    "id": "university-of-amsterdam",
+    "slug": "university-of-amsterdam",
+    "name": "University of Amsterdam (UvA)",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "official_website": "https://www.uva.nl/en",
+    "qs_world_ranking": "#55 QS World",
+    "qs_rank_num": 55,
+    "subject_ranking": "#34 AI, Data Science & Econ",
+    "acceptance_rate": "~20–28%",
+    "tuition_fee_range": "€12,000–€18,500/yr (~₹11L–₹17L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€50,000 – €65,000 / yr (~₹46L–₹60L)",
+    "avg_package_inr_lakhs": 53,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "Booking.com",
+      "Adyen",
+      "ING",
+      "Optiver",
+      "Elsevier"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 92,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Strong quantitative GPA needed for CS/AI & Econometrics."
+    },
+    "linked_scholarships": [
+      "nl-scholarship-ug"
+    ]
+  },
+  {
+    "id": "utrecht-university",
+    "slug": "utrecht-university",
+    "name": "Utrecht University",
+    "country": "Netherlands",
+    "city": "Utrecht",
+    "official_website": "https://www.uu.nl/en",
+    "qs_world_ranking": "#105 QS World",
+    "qs_rank_num": 105,
+    "subject_ranking": "#49 Life & Data Sciences",
+    "acceptance_rate": "~25–35%",
+    "tuition_fee_range": "€13,000–€20,000/yr (~₹12L–₹18L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€46,000 – €58,000 / yr (~₹42L–₹53L)",
+    "avg_package_inr_lakhs": 47,
+    "placement_rate": "89% within 6 months",
+    "top_recruiters": [
+      "Rabobank",
+      "Capgemini NL",
+      "ASML",
+      "Philips",
+      "KPN"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 93,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Apply before Feb 1 for Utrecht Excellence Scholarship (UES)."
+    },
+    "linked_scholarships": [
+      "utrecht-excellence-pg",
+      "nl-scholarship-ug"
+    ]
+  },
+  {
+    "id": "tu-eindhoven",
+    "slug": "tu-eindhoven",
+    "name": "Eindhoven University of Technology (TU/e)",
+    "country": "Netherlands",
+    "city": "Eindhoven",
+    "official_website": "https://www.tue.nl/en/",
+    "qs_world_ranking": "#136 QS World",
+    "qs_rank_num": 136,
+    "subject_ranking": "#46 Electrical & CS",
+    "acceptance_rate": "~22–32%",
+    "tuition_fee_range": "€13,500–€19,300/yr (~₹12.5L–₹17.7L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "€52,000 – €66,000 / yr (~₹48L–₹60L)",
+    "avg_package_inr_lakhs": 54,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "ASML",
+      "NXP Semiconductors",
+      "Philips",
+      "VDL",
+      "DAF"
+    ],
+    "min_gpa_percent": 76,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Located in Brainport Eindhoven; massive ASML & semiconductor hiring."
+    },
+    "linked_scholarships": [
+      "nl-scholarship-ug"
+    ]
+  },
+  {
+    "id": "university-of-oxford",
+    "slug": "university-of-oxford",
+    "name": "University of Oxford",
+    "country": "UK",
+    "city": "Oxford",
+    "official_website": "https://www.ox.ac.uk/",
+    "qs_world_ranking": "#3 QS World",
+    "qs_rank_num": 3,
+    "subject_ranking": "#4 CS, Math & Humanities",
+    "acceptance_rate": "~13–17%",
+    "tuition_fee_range": "£35,000–£48,000/yr (~₹37L–₹51L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£50,000 – £72,000 / yr (~₹53L–₹76L)",
+    "avg_package_inr_lakhs": 64,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "DeepMind",
+      "Goldman Sachs",
+      "McKinsey",
+      "Jane Street",
+      "Arm"
+    ],
+    "min_gpa_percent": 90,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.5,
+      "toefl_min": 110,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "UCAS Oct 15 + MAT/PAT for UG; Clarendon & Reach Oxford full funding."
+    },
+    "linked_scholarships": [
+      "reach-oxford-ug",
+      "clarendon-oxford-phd",
+      "chevening-uk-pg"
+    ]
+  },
+  {
+    "id": "university-of-cambridge",
+    "slug": "university-of-cambridge",
+    "name": "University of Cambridge",
+    "country": "UK",
+    "city": "Cambridge",
+    "official_website": "https://www.cam.ac.uk/",
+    "qs_world_ranking": "#5 QS World",
+    "qs_rank_num": 5,
+    "subject_ranking": "#5 CS & Engineering",
+    "acceptance_rate": "~15–19%",
+    "tuition_fee_range": "£35,000–£46,000/yr (~₹37L–₹49L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£50,000 – £70,000 / yr (~₹53L–₹74L)",
+    "avg_package_inr_lakhs": 63,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "Arm",
+      "DeepMind",
+      "Microsoft Research",
+      "Darktrace",
+      "Barclays"
+    ],
+    "min_gpa_percent": 90,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.5,
+      "toefl_min": 110,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Gates Cambridge funds full PhD & MPhil costs."
+    },
+    "linked_scholarships": [
+      "gates-cambridge-phd",
+      "chevening-uk-pg"
+    ]
+  },
+  {
+    "id": "imperial-college-london",
+    "slug": "imperial-college-london",
+    "name": "Imperial College London",
+    "country": "UK",
+    "city": "London",
+    "official_website": "https://www.imperial.ac.uk/",
+    "qs_world_ranking": "#2 QS World",
+    "qs_rank_num": 2,
+    "subject_ranking": "#8 Engineering & AI",
+    "acceptance_rate": "~14–20%",
+    "tuition_fee_range": "£39,000–£43,000/yr (~₹41L–₹46L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£48,000 – £68,000 / yr (~₹51L–₹72L)",
+    "avg_package_inr_lakhs": 61,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "Google London",
+      "Meta",
+      "Goldman Sachs",
+      "J.P. Morgan",
+      "Rolls-Royce"
+    ],
+    "min_gpa_percent": 86,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 100,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Strong math/computing grades mandatory; eligible for Chevening & GREAT."
+    },
+    "linked_scholarships": [
+      "chevening-uk-pg",
+      "great-scholarships-india-uk"
+    ]
+  },
+  {
+    "id": "ucl-london",
+    "slug": "ucl-london",
+    "name": "University College London (UCL)",
+    "country": "UK",
+    "city": "London",
+    "official_website": "https://www.ucl.ac.uk/",
+    "qs_world_ranking": "#9 QS World",
+    "qs_rank_num": 9,
+    "subject_ranking": "#17 CS, AI & Econ",
+    "acceptance_rate": "~25–32%",
+    "tuition_fee_range": "£34,000–£41,000/yr (~₹36L–₹43L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£44,000 – £60,000 / yr (~₹47L–₹64L)",
+    "avg_package_inr_lakhs": 55,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "Amazon UK",
+      "Deloitte",
+      "DeepMind",
+      "Morgan Stanley",
+      "GSK"
+    ],
+    "min_gpa_percent": 82,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 96,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Accepts CBSE/ISC 85%+ for UG; Commonwealth & Chevening partner."
+    },
+    "linked_scholarships": [
+      "commonwealth-masters-india",
+      "chevening-uk-pg",
+      "commonwealth-phd-uk"
+    ]
+  },
+  {
+    "id": "university-of-edinburgh",
+    "slug": "university-of-edinburgh",
+    "name": "University of Edinburgh",
+    "country": "UK",
+    "city": "Edinburgh",
+    "official_website": "https://www.ed.ac.uk/",
+    "qs_world_ranking": "#27 QS World",
+    "qs_rank_num": 27,
+    "subject_ranking": "#20 Informatics & AI",
+    "acceptance_rate": "~28–36%",
+    "tuition_fee_range": "£32,000–£39,000/yr (~₹34L–₹41L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£38,000 – £52,000 / yr (~₹40L–₹55L)",
+    "avg_package_inr_lakhs": 47,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "Skyscanner",
+      "Amazon Scotland",
+      "BlackRock",
+      "ARM",
+      "Lloyds"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 92,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Top European hub for AI & Informatics; GREAT & Commonwealth partner."
+    },
+    "linked_scholarships": [
+      "commonwealth-masters-india",
+      "great-scholarships-india-uk",
+      "chevening-uk-pg"
+    ]
+  },
+  {
+    "id": "university-of-manchester",
+    "slug": "university-of-manchester",
+    "name": "University of Manchester",
+    "country": "UK",
+    "city": "Manchester",
+    "official_website": "https://www.manchester.ac.uk/",
+    "qs_world_ranking": "#34 QS World",
+    "qs_rank_num": 34,
+    "subject_ranking": "#40 Engineering & Data",
+    "acceptance_rate": "~35–45%",
+    "tuition_fee_range": "£28,000–£35,000/yr (~₹30L–₹37L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "£35,000 – £46,000 / yr (~₹37L–₹49L)",
+    "avg_package_inr_lakhs": 43,
+    "placement_rate": "89% within 6 months",
+    "top_recruiters": [
+      "BAE Systems",
+      "AstraZeneca",
+      "PwC",
+      "Booking.com UK",
+      "IBM UK"
+    ],
+    "min_gpa_percent": 75,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Popular for Indian MSc & UG cohorts; GREAT & Commonwealth eligible."
+    },
+    "linked_scholarships": [
+      "commonwealth-masters-india",
+      "great-scholarships-india-uk",
+      "commonwealth-phd-uk"
+    ]
+  },
+  {
+    "id": "mit-usa",
+    "slug": "mit-usa",
+    "name": "Massachusetts Institute of Technology (MIT)",
+    "country": "USA",
+    "city": "Cambridge, MA",
+    "official_website": "https://www.mit.edu/",
+    "qs_world_ranking": "#1 QS World",
+    "qs_rank_num": 1,
+    "subject_ranking": "#1 CS & Engineering",
+    "acceptance_rate": "~4–5%",
+    "tuition_fee_range": "$61,990/yr (100% Need-Met Aid · ~₹0–₹52L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$115,000 – $145,000 / yr (~₹96L–₹1.21Cr)",
+    "avg_package_inr_lakhs": 108,
+    "placement_rate": "96% within 6 months",
+    "top_recruiters": [
+      "Google",
+      "OpenAI",
+      "NVIDIA",
+      "Jane Street",
+      "Apple"
+    ],
+    "min_gpa_percent": 94,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.5,
+      "toefl_min": 100,
+      "sat_min": 1520,
+      "gre_min": 325,
+      "cents_min": null,
+      "notes": "Need-blind admissions + 100% financial need met for Indian UG students."
+    },
+    "linked_scholarships": [
+      "mit-need-based-ug",
+      "fulbright-nehru-masters-us",
+      "fulbright-nehru-doctoral-us"
+    ]
+  },
+  {
+    "id": "stanford-university",
+    "slug": "stanford-university",
+    "name": "Stanford University",
+    "country": "USA",
+    "city": "Stanford, CA",
+    "official_website": "https://www.stanford.edu/",
+    "qs_world_ranking": "#6 QS World",
+    "qs_rank_num": 6,
+    "subject_ranking": "#2 CS & AI",
+    "acceptance_rate": "~4%",
+    "tuition_fee_range": "$65,127/yr (Knight-Hennessy Full Funding · ~₹54L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$118,000 – $150,000 / yr (~₹98L–₹1.25Cr)",
+    "avg_package_inr_lakhs": 111,
+    "placement_rate": "96% within 6 months",
+    "top_recruiters": [
+      "Google",
+      "Meta",
+      "Apple",
+      "Stripe",
+      "NVIDIA"
+    ],
+    "min_gpa_percent": 92,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 100,
+      "sat_min": 1500,
+      "gre_min": 324,
+      "cents_min": null,
+      "notes": "Knight-Hennessy Scholars funds full MS/PhD/MBA tuition + stipend."
+    },
+    "linked_scholarships": [
+      "knight-hennessy-stanford-pg",
+      "fulbright-nehru-masters-us"
+    ]
+  },
+  {
+    "id": "harvard-university",
+    "slug": "harvard-university",
+    "name": "Harvard University",
+    "country": "USA",
+    "city": "Cambridge, MA",
+    "official_website": "https://www.harvard.edu/",
+    "qs_world_ranking": "#4 QS World",
+    "qs_rank_num": 4,
+    "subject_ranking": "#3 Data, Econ & Sciences",
+    "acceptance_rate": "~3–4%",
+    "tuition_fee_range": "$56,550/yr (Free Tuition <$85k Income)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$105,000 – $140,000 / yr (~₹88L–₹1.17Cr)",
+    "avg_package_inr_lakhs": 102,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "Goldman Sachs",
+      "McKinsey",
+      "Google",
+      "BCG",
+      "Microsoft"
+    ],
+    "min_gpa_percent": 93,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.5,
+      "toefl_min": 100,
+      "sat_min": 1510,
+      "gre_min": 322,
+      "cents_min": null,
+      "notes": "100% need-blind & need-met grants for international UG applicants."
+    },
+    "linked_scholarships": [
+      "harvard-need-based-ug",
+      "fulbright-nehru-masters-us",
+      "fulbright-nehru-doctoral-us"
+    ]
+  },
+  {
+    "id": "cornell-university",
+    "slug": "cornell-university",
+    "name": "Cornell University",
+    "country": "USA",
+    "city": "Ithaca, NY",
+    "official_website": "https://www.cornell.edu/",
+    "qs_world_ranking": "#16 QS World",
+    "qs_rank_num": 16,
+    "subject_ranking": "#14 CS & Engineering",
+    "acceptance_rate": "~7–9%",
+    "tuition_fee_range": "$68,380/yr (Tata India Need Aid · ~₹0–₹57L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$98,000 – $128,000 / yr (~₹82L–₹1.07Cr)",
+    "avg_package_inr_lakhs": 94,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "Amazon",
+      "Microsoft",
+      "Bloomberg",
+      "Meta",
+      "Citadel"
+    ],
+    "min_gpa_percent": 88,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 100,
+      "sat_min": 1480,
+      "gre_min": 318,
+      "cents_min": null,
+      "notes": "Home to the Tata Scholarship exclusively for Indian UG students."
+    },
+    "linked_scholarships": [
+      "tata-cornell-ug",
+      "fulbright-nehru-masters-us"
+    ]
+  },
+  {
+    "id": "uc-berkeley",
+    "slug": "uc-berkeley",
+    "name": "University of California, Berkeley",
+    "country": "USA",
+    "city": "Berkeley, CA",
+    "official_website": "https://www.berkeley.edu/",
+    "qs_world_ranking": "#12 QS World",
+    "qs_rank_num": 12,
+    "subject_ranking": "#4 CS & Data Science",
+    "acceptance_rate": "~11–14%",
+    "tuition_fee_range": "$48,465/yr (~₹40.5L/yr)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$105,000 – $135,000 / yr (~₹88L–₹1.13Cr)",
+    "avg_package_inr_lakhs": 100,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "Apple",
+      "Google",
+      "NVIDIA",
+      "Databricks",
+      "Salesforce"
+    ],
+    "min_gpa_percent": 88,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.0,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": 318,
+      "cents_min": null,
+      "notes": "Test-blind for UC UG admissions; GRE/Fulbright for graduate funding."
+    },
+    "linked_scholarships": [
+      "fulbright-nehru-masters-us",
+      "fulbright-nehru-doctoral-us"
+    ]
+  },
+  {
+    "id": "cmu-usa",
+    "slug": "cmu-usa",
+    "name": "Carnegie Mellon University (CMU)",
+    "country": "USA",
+    "city": "Pittsburgh, PA",
+    "official_website": "https://www.cmu.edu/",
+    "qs_world_ranking": "#58 QS World",
+    "qs_rank_num": 58,
+    "subject_ranking": "#3 AI & Computer Science",
+    "acceptance_rate": "~10–13%",
+    "tuition_fee_range": "$64,596/yr (~₹54L/yr)",
+    "is_low_tuition": false,
+    "avg_starting_package": "$112,000 – $142,000 / yr (~₹94L–₹1.19Cr)",
+    "avg_package_inr_lakhs": 106,
+    "placement_rate": "96% within 6 months",
+    "top_recruiters": [
+      "Google",
+      "Amazon",
+      "Apple",
+      "Microsoft",
+      "Waymo"
+    ],
+    "min_gpa_percent": 88,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 7.5,
+      "toefl_min": 102,
+      "sat_min": 1500,
+      "gre_min": 322,
+      "cents_min": null,
+      "notes": "Global #1–#3 for AI, Robotics & Software Engineering."
+    },
+    "linked_scholarships": [
+      "fulbright-nehru-masters-us",
+      "fulbright-nehru-doctoral-us"
+    ]
+  },
+  {
+    "id": "university-of-toronto",
+    "slug": "university-of-toronto",
+    "name": "University of Toronto",
+    "country": "Canada",
+    "city": "Toronto",
+    "official_website": "https://www.utoronto.ca/",
+    "qs_world_ranking": "#25 QS World",
+    "qs_rank_num": 25,
+    "subject_ranking": "#12 CS & AI",
+    "acceptance_rate": "~25–35%",
+    "tuition_fee_range": "CAD 58,000–62,000/yr (Pearson 100% Waiver)",
+    "is_low_tuition": false,
+    "avg_starting_package": "CAD 78,000 – 105,000 / yr (~₹48L–₹64L)",
+    "avg_package_inr_lakhs": 56,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "Shopify",
+      "Google Toronto",
+      "RBC",
+      "Vector Institute",
+      "AMD"
+    ],
+    "min_gpa_percent": 85,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 89,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Pearson Scholarship covers 4yr UG; Vanier CGS for PhD."
+    },
+    "linked_scholarships": [
+      "lester-b-pearson-utoronto-ug",
+      "vanier-cgs-canada-phd"
+    ]
+  },
+  {
+    "id": "ubc-vancouver",
+    "slug": "ubc-vancouver",
+    "name": "University of British Columbia (UBC)",
+    "country": "Canada",
+    "city": "Vancouver",
+    "official_website": "https://www.ubc.ca/",
+    "qs_world_ranking": "#38 QS World",
+    "qs_rank_num": 38,
+    "subject_ranking": "#22 CS & Engineering",
+    "acceptance_rate": "~30–40%",
+    "tuition_fee_range": "CAD 47,000–52,000/yr (ILOT Need/Merit Aid)",
+    "is_low_tuition": false,
+    "avg_starting_package": "CAD 72,000 – 95,000 / yr (~₹44L–₹58L)",
+    "avg_package_inr_lakhs": 51,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "Amazon Vancouver",
+      "Microsoft",
+      "SAP",
+      "Electronic Arts",
+      "Telus"
+    ],
+    "min_gpa_percent": 84,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "UBC ILOT Award covers up to full UG tuition & living based on need."
+    },
+    "linked_scholarships": [
+      "ubc-ilot-ug",
+      "vanier-cgs-canada-phd"
+    ]
+  },
+  {
+    "id": "university-of-waterloo",
+    "slug": "university-of-waterloo",
+    "name": "University of Waterloo",
+    "country": "Canada",
+    "city": "Waterloo",
+    "official_website": "https://uwaterloo.ca/",
+    "qs_world_ranking": "#115 QS World",
+    "qs_rank_num": 115,
+    "subject_ranking": "#21 Computer Science",
+    "acceptance_rate": "~22–32%",
+    "tuition_fee_range": "CAD 52,000–68,000/yr (Co-op Earnings Offset)",
+    "is_low_tuition": false,
+    "avg_starting_package": "CAD 85,000 – 120,000 / yr (~₹52L–₹73L)",
+    "avg_package_inr_lakhs": 62,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "Google",
+      "Meta",
+      "Shopify",
+      "Stripe",
+      "Databricks"
+    ],
+    "min_gpa_percent": 86,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "World-famous paid Co-op program helps Indian students offset tuition."
+    },
+    "linked_scholarships": [
+      "vanier-cgs-canada-phd"
+    ]
+  },
+  {
+    "id": "mcgill-university",
+    "slug": "mcgill-university",
+    "name": "McGill University",
+    "country": "Canada",
+    "city": "Montreal",
+    "official_website": "https://www.mcgill.ca/",
+    "qs_world_ranking": "#29 QS World",
+    "qs_rank_num": 29,
+    "subject_ranking": "#28 AI & Sciences",
+    "acceptance_rate": "~28–36%",
+    "tuition_fee_range": "CAD 44,000–58,000/yr (~₹27L–₹35L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "CAD 70,000 – 92,000 / yr (~₹43L–₹56L)",
+    "avg_package_inr_lakhs": 49,
+    "placement_rate": "89% within 6 months",
+    "top_recruiters": [
+      "Mila AI",
+      "Morgan Stanley Montreal",
+      "Ubisoft",
+      "CAE",
+      "Google"
+    ],
+    "min_gpa_percent": 84,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 86,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Strong research ties with Mila AI Institute in Montreal."
+    },
+    "linked_scholarships": [
+      "vanier-cgs-canada-phd"
+    ]
+  },
+  {
+    "id": "university-of-melbourne",
+    "slug": "university-of-melbourne",
+    "name": "University of Melbourne",
+    "country": "Australia",
+    "city": "Melbourne",
+    "official_website": "https://www.unimelb.edu.au/",
+    "qs_world_ranking": "#13 QS World",
+    "qs_rank_num": 13,
+    "subject_ranking": "#30 Engineering & IT",
+    "acceptance_rate": "~35–45%",
+    "tuition_fee_range": "AUD 48,000–54,000/yr (MRS/RTP 100% PhD)",
+    "is_low_tuition": false,
+    "avg_starting_package": "AUD 75,000 – 96,000 / yr (~₹41L–₹53L)",
+    "avg_package_inr_lakhs": 47,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "Atlassian",
+      "Canva",
+      "CSL",
+      "Deloitte AU",
+      "ANZ"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 79,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Australia's #1 university; automatic MRS/RTP PhD consideration."
+    },
+    "linked_scholarships": [
+      "melbourne-grad-research-phd"
+    ]
+  },
+  {
+    "id": "university-of-sydney",
+    "slug": "university-of-sydney",
+    "name": "University of Sydney",
+    "country": "Australia",
+    "city": "Sydney",
+    "official_website": "https://www.sydney.edu.au/",
+    "qs_world_ranking": "#18 QS World",
+    "qs_rank_num": 18,
+    "subject_ranking": "#38 Data & Business",
+    "acceptance_rate": "~35–48%",
+    "tuition_fee_range": "AUD 49,000–56,000/yr (Up to AUD 40k Grant)",
+    "is_low_tuition": false,
+    "avg_starting_package": "AUD 74,000 – 95,000 / yr (~₹41L–₹52L)",
+    "avg_package_inr_lakhs": 46,
+    "placement_rate": "90% within 6 months",
+    "top_recruiters": [
+      "Atlassian",
+      "Commonwealth Bank",
+      "Macquarie",
+      "PwC",
+      "Google Sydney"
+    ],
+    "min_gpa_percent": 76,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 85,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Vice-Chancellor's International Scholarship up to AUD 40,000."
+    },
+    "linked_scholarships": [
+      "sydney-vc-international-pg"
+    ]
+  },
+  {
+    "id": "monash-university",
+    "slug": "monash-university",
+    "name": "Monash University",
+    "country": "Australia",
+    "city": "Melbourne",
+    "official_website": "https://www.monash.edu/",
+    "qs_world_ranking": "#37 QS World",
+    "qs_rank_num": 37,
+    "subject_ranking": "#51 Engineering & IT",
+    "acceptance_rate": "~40–55%",
+    "tuition_fee_range": "AUD 46,000–52,000/yr (100% Leadership UG)",
+    "is_low_tuition": false,
+    "avg_starting_package": "AUD 70,000 – 88,000 / yr (~₹38L–₹48L)",
+    "avg_package_inr_lakhs": 43,
+    "placement_rate": "89% within 6 months",
+    "top_recruiters": [
+      "NAB",
+      "Telstra",
+      "BHP",
+      "EY",
+      "Accenture AU"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 79,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Monash International Leadership Scholarship gives 100% UG tuition waiver."
+    },
+    "linked_scholarships": [
+      "monash-leadership-ug"
+    ]
+  },
+  {
+    "id": "unsw-sydney",
+    "slug": "unsw-sydney",
+    "name": "UNSW Sydney",
+    "country": "Australia",
+    "city": "Sydney",
+    "official_website": "https://www.unsw.edu.au/",
+    "qs_world_ranking": "#19 QS World",
+    "qs_rank_num": 19,
+    "subject_ranking": "#25 Engineering & CS",
+    "acceptance_rate": "~38–50%",
+    "tuition_fee_range": "AUD 48,000–54,000/yr (~₹26L–₹30L)",
+    "is_low_tuition": false,
+    "avg_starting_package": "AUD 76,000 – 98,000 / yr (~₹42L–₹54L)",
+    "avg_package_inr_lakhs": 48,
+    "placement_rate": "92% within 6 months",
+    "top_recruiters": [
+      "Atlassian",
+      "Canva",
+      "Optus",
+      "AWS Sydney",
+      "Macquarie"
+    ],
+    "min_gpa_percent": 76,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Top Australian engineering placement & startup ecosystem."
+    },
+    "linked_scholarships": [
+      "sydney-vc-international-pg"
+    ]
+  },
+  {
+    "id": "nus-singapore",
+    "slug": "nus-singapore",
+    "name": "National University of Singapore (NUS)",
+    "country": "Singapore",
+    "city": "Singapore",
+    "official_website": "https://www.nus.edu.sg/",
+    "qs_world_ranking": "#8 QS World",
+    "qs_rank_num": 8,
+    "subject_ranking": "#6 Computer Science",
+    "acceptance_rate": "~8–14%",
+    "tuition_fee_range": "SGD 17,800–39,000/yr (100% S&T UG Waiver)",
+    "is_low_tuition": true,
+    "avg_starting_package": "SGD 66,000 – 92,000 / yr (~₹41L–₹58L)",
+    "avg_package_inr_lakhs": 49,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "Grab",
+      "Sea / Shopee",
+      "Google APAC",
+      "ByteDance",
+      "DBS"
+    ],
+    "min_gpa_percent": 88,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 92,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "NUS S&T UG & SINGA PhD offer 100% funding + living stipend."
+    },
+    "linked_scholarships": [
+      "nus-st-undergraduate",
+      "singa-singapore-phd"
+    ]
+  },
+  {
+    "id": "ntu-singapore",
+    "slug": "ntu-singapore",
+    "name": "Nanyang Technological University (NTU)",
+    "country": "Singapore",
+    "city": "Singapore",
+    "official_website": "https://www.ntu.edu.sg/",
+    "qs_world_ranking": "#15 QS World",
+    "qs_rank_num": 15,
+    "subject_ranking": "#9 AI & Engineering",
+    "acceptance_rate": "~10–16%",
+    "tuition_fee_range": "SGD 17,800–38,000/yr (Nanyang 100% Waiver)",
+    "is_low_tuition": true,
+    "avg_starting_package": "SGD 62,000 – 86,000 / yr (~₹39L–₹54L)",
+    "avg_package_inr_lakhs": 46,
+    "placement_rate": "93% within 6 months",
+    "top_recruiters": [
+      "Micron",
+      "Grab",
+      "Shopee",
+      "Rolls-Royce SG",
+      "J.P. Morgan"
+    ],
+    "min_gpa_percent": 86,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Nanyang UG Scholarship & SINGA PhD cover full tuition + stipend."
+    },
+    "linked_scholarships": [
+      "ntu-nanyang-ug",
+      "singa-singapore-phd"
+    ]
+  },
+  {
+    "id": "university-of-tokyo",
+    "slug": "university-of-tokyo",
+    "name": "The University of Tokyo",
+    "country": "Japan",
+    "city": "Tokyo",
+    "official_website": "https://www.u-tokyo.ac.jp/en/",
+    "qs_world_ranking": "#32 QS World",
+    "qs_rank_num": 32,
+    "subject_ranking": "#24 Engineering & Sciences",
+    "acceptance_rate": "~18–25%",
+    "tuition_fee_range": "JPY 535,800/yr (100% MEXT Waiver · ~₹0–₹3L)",
+    "is_low_tuition": true,
+    "avg_starting_package": "JPY 5.5M – 7.8M / yr (~₹30L–₹43L)",
+    "avg_package_inr_lakhs": 36,
+    "placement_rate": "93% within 6 months",
+    "top_recruiters": [
+      "Sony",
+      "Rakuten",
+      "Toyota",
+      "Mercari",
+      "Preferred Networks"
+    ],
+    "min_gpa_percent": 75,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 85,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Low base tuition even without MEXT; MEXT covers 100% + ¥144k/mo."
+    },
+    "linked_scholarships": [
+      "mext-ug-japan",
+      "mext-research-pg-japan",
+      "adb-japan-pg"
+    ]
+  },
+  {
+    "id": "kaist-korea",
+    "slug": "kaist-korea",
+    "name": "KAIST (Korea Advanced Institute of Science & Tech)",
+    "country": "South Korea",
+    "city": "Daejeon",
+    "official_website": "https://www.kaist.ac.kr/en/",
+    "qs_world_ranking": "#53 QS World",
+    "qs_rank_num": 53,
+    "subject_ranking": "#27 CS & Engineering",
+    "acceptance_rate": "~15–22%",
+    "tuition_fee_range": "KRW 0 (100% KAIST / GKS Waiver for Admits)",
+    "is_low_tuition": true,
+    "avg_starting_package": "KRW 55M – 78M / yr (~₹33L–₹47L)",
+    "avg_package_inr_lakhs": 40,
+    "placement_rate": "93% within 6 months",
+    "top_recruiters": [
+      "Samsung Electronics",
+      "Naver",
+      "SK Hynix",
+      "Hyundai",
+      "Kakao"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 83,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "All admitted international UG/PhD students receive full tuition support."
+    },
+    "linked_scholarships": [
+      "kaist-graduate-phd",
+      "gks-u-korea",
+      "gks-g-korea"
+    ]
+  },
+  {
+    "id": "tsinghua-university",
+    "slug": "tsinghua-university",
+    "name": "Tsinghua University",
+    "country": "China",
+    "city": "Beijing",
+    "official_website": "https://www.tsinghua.edu.cn/en/",
+    "qs_world_ranking": "#20 QS World",
+    "qs_rank_num": 20,
+    "subject_ranking": "#11 CS & AI",
+    "acceptance_rate": "~10–18%",
+    "tuition_fee_range": "RMB 26,000–40,000/yr (CSC / Schwarzman 100%)",
+    "is_low_tuition": true,
+    "avg_starting_package": "RMB 280,000 – 450,000 / yr (~₹33L–₹53L)",
+    "avg_package_inr_lakhs": 43,
+    "placement_rate": "93% within 6 months",
+    "top_recruiters": [
+      "ByteDance",
+      "Alibaba",
+      "Tencent",
+      "Huawei",
+      "Microsoft Research Asia"
+    ],
+    "min_gpa_percent": 78,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 85,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "CSC & Schwarzman Scholars cover 100% tuition, dorm, and stipend."
+    },
+    "linked_scholarships": [
+      "csc-china-pg",
+      "schwarzman-scholars-pg",
+      "csc-china-ug"
+    ]
+  },
+  {
+    "id": "national-taiwan-university",
+    "slug": "national-taiwan-university",
+    "name": "National Taiwan University (NTU Taiwan)",
+    "country": "Taiwan",
+    "city": "Taipei",
+    "official_website": "https://www.ntu.edu.tw/english/",
+    "qs_world_ranking": "#68 QS World",
+    "qs_rank_num": 68,
+    "subject_ranking": "#45 EE & Semiconductor CS",
+    "acceptance_rate": "~22–32%",
+    "tuition_fee_range": "NTD 100,000–130,000/yr (MOE / TIGP Waiver)",
+    "is_low_tuition": true,
+    "avg_starting_package": "NTD 1.0M – 1.5M / yr (~₹26L–₹40L)",
+    "avg_package_inr_lakhs": 33,
+    "placement_rate": "91% within 6 months",
+    "top_recruiters": [
+      "TSMC",
+      "MediaTek",
+      "ASUS",
+      "Google Taiwan",
+      "NVIDIA Taipei"
+    ],
+    "min_gpa_percent": 72,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 79,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Taiwan semiconductor hub with TSMC hiring; MOE & TIGP full funding."
+    },
+    "linked_scholarships": [
+      "taiwan-moe-scholarship",
+      "tigp-academia-sinica-phd"
+    ]
+  },
+  {
+    "id": "mbzuai-abu-dhabi",
+    "slug": "mbzuai-abu-dhabi",
+    "name": "MBZUAI (Mohamed bin Zayed Univ. of AI)",
+    "country": "UAE",
+    "city": "Abu Dhabi",
+    "official_website": "https://mbzuai.ac.ae/",
+    "qs_world_ranking": "#250 QS World",
+    "qs_rank_num": 250,
+    "subject_ranking": "#18 AI & ML Global Research",
+    "acceptance_rate": "~8–12%",
+    "tuition_fee_range": "AED 0 (100% Full Scholarship + AED 8,000/mo)",
+    "is_low_tuition": true,
+    "avg_starting_package": "AED 220,000 – 340,000 / yr (~₹50L–₹77L tax-free)",
+    "avg_package_inr_lakhs": 63,
+    "placement_rate": "95% within 6 months",
+    "top_recruiters": [
+      "G42",
+      "Core42",
+      "Microsoft UAE",
+      "ADNOC",
+      "Careem"
+    ],
+    "min_gpa_percent": 80,
+    "degree_levels": [
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 90,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "100% of admitted MSc & PhD students receive full tuition + AED 8k–10k/mo."
+    },
+    "linked_scholarships": [
+      "mbzuai-uae-pg"
+    ]
+  },
+  {
+    "id": "kaust-saudi",
+    "slug": "kaust-saudi",
+    "name": "KAUST (King Abdullah Univ. of Science & Tech)",
+    "country": "Saudi Arabia",
+    "city": "Thuwal",
+    "official_website": "https://www.kaust.edu.sa/",
+    "qs_world_ranking": "#101 QS World",
+    "qs_rank_num": 101,
+    "subject_ranking": "#35 AI, Energy & Biosciences",
+    "acceptance_rate": "~10–15%",
+    "tuition_fee_range": "$0 (100% KAUST Fellowship + $20k–$30k/yr)",
+    "is_low_tuition": true,
+    "avg_starting_package": "SAR 220,000 – 320,000 / yr (~₹49L–₹71L tax-free)",
+    "avg_package_inr_lakhs": 60,
+    "placement_rate": "94% within 6 months",
+    "top_recruiters": [
+      "Saudi Aramco",
+      "NEOM",
+      "SABIC",
+      "AWS MENA",
+      "IBM Research"
+    ],
+    "min_gpa_percent": 80,
+    "degree_levels": [
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.5,
+      "toefl_min": 79,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "Every admitted MS/PhD student receives automatic full KAUST Fellowship."
+    },
+    "linked_scholarships": [
+      "kaust-fellowship-pg",
+      "kfupm-grad-phd-saudi"
+    ]
+  },
+  {
+    "id": "elte-budapest",
+    "slug": "elte-budapest",
+    "name": "Eötvös Loránd University (ELTE)",
+    "country": "Hungary",
+    "city": "Budapest",
+    "official_website": "https://www.elte.hu/en/",
+    "qs_world_ranking": "#564 QS World",
+    "qs_rank_num": 564,
+    "subject_ranking": "#200 CS & Mathematics",
+    "acceptance_rate": "~30–42%",
+    "tuition_fee_range": "€5,200–€6,400/yr (Stipendium Hungaricum ₹0)",
+    "is_low_tuition": true,
+    "avg_starting_package": "€28,000 – €38,000 / yr (~₹26L–₹35L)",
+    "avg_package_inr_lakhs": 30,
+    "placement_rate": "88% within 6 months",
+    "top_recruiters": [
+      "Nokia Bell Labs",
+      "Morgan Stanley Budapest",
+      "Ericsson",
+      "EPAM",
+      "Bosch HU"
+    ],
+    "min_gpa_percent": 65,
+    "degree_levels": [
+      "UG",
+      "PG",
+      "PhD"
+    ],
+    "exam_requirements": {
+      "ielts_min": 6.0,
+      "toefl_min": 72,
+      "sat_min": null,
+      "gre_min": null,
+      "cents_min": null,
+      "notes": "100% covered (tuition + dorm + stipend) via Stipendium Hungaricum."
+    },
+    "linked_scholarships": [
+      "stipendium-hungaricum",
+      "stipendium-hungaricum-pg",
+      "stipendium-hungaricum-phd"
+    ]
+  }
+]
