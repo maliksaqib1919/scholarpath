@@ -18,8 +18,9 @@ import {
   Target,
   User,
 } from "lucide-react";
+import { ExamScoresEditor } from "./ExamScoresEditor";
 import { formatINR } from "@/lib/format";
-import { DEFAULT_SAMPLE_PROFILE } from "@/lib/storage";
+import { DEFAULT_SAMPLE_PROFILE, saveLocalExamScores } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/client";
 import { upsertStudentProfile } from "@/lib/supabase/db";
 import { DegreeLevel, ExamReadiness, StudentProfile } from "@/lib/types";
@@ -130,6 +131,7 @@ export function OnboardingForm({
         return;
       }
 
+      saveLocalExamScores(userId, profileToSave.examScores);
       router.push("/dashboard");
       router.refresh();
     } catch (err) {
@@ -587,6 +589,30 @@ export function OnboardingForm({
                   );
                 })}
               </div>
+            </div>
+
+            <div className="border-t border-slate-100 pt-6">
+              <span className="mb-1 block text-sm font-semibold text-slate-800">
+                My Exact Exam Scores (Optional — Recalculates Chances Live)
+              </span>
+              <p className="mb-3 text-xs text-slate-500">
+                Mark which exams you have already taken and enter your scores to
+                unlock exam-specific matching &amp; micro-badges.
+              </p>
+              <ExamScoresEditor
+                value={form.examScores ?? {}}
+                onChange={(nextScores) =>
+                  setForm({
+                    ...form,
+                    examScores: nextScores,
+                    examReadiness: Object.values(nextScores).some(
+                      (e) => e?.taken
+                    )
+                      ? "Completed"
+                      : form.examReadiness,
+                  })
+                }
+              />
             </div>
 
             {/* Profile Review Summary */}

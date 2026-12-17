@@ -1,17 +1,26 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import scholarshipsSeed from "@/data/scholarships.json";
+import { DEFAULT_EXAM_REQUIREMENTS } from "@/lib/exam-matcher";
 import type {
+  AiRoadmapMilestone,
+  ApplicationStatus,
   ChancesTier,
+  CompetitionLevel,
   DegreeLevel,
   ExamReadiness,
+  ExamRequirements,
+  ExamScoresMap,
   FundingType,
   ImportantDate,
+  OfficialContacts,
   RequiredDocument,
   RequiredExam,
   RoadmapMilestone,
   Scholarship,
   ScholarshipType,
+  StepGuidance,
   StudentProfile,
+  UserShortlistEntry,
 } from "@/lib/types";
 
 type Row = Record<string, unknown>;
@@ -65,6 +74,17 @@ function parseJsonField<T>(value: unknown, fallback: T): T {
   return value as T;
 }
 
+export function normalizeApplicationStatus(raw: unknown): ApplicationStatus {
+  const val = String(raw ?? "").trim();
+  if (val === "In Progress") return "In Progress";
+  if (val === "Submitted") return "Submitted";
+  if (val === "Not Started") return "Not Started";
+  if (val === "Shortlisted" || val.toUpperCase() === "SHORTLISTED") {
+    return "Shortlisted";
+  }
+  return "Shortlisted";
+}
+
 export function computeProfileStrength(profile: StudentProfile): number {
   const academicsPart =
     Math.max(0, Math.min(100, profile.academicPercentage)) * 0.5;
@@ -104,6 +124,7 @@ export function mapRowToProfile(row: Row): StudentProfile {
     annualFamilyIncomeINR: Number(row.family_income_inr ?? 0),
     hasPassport: Boolean(row.has_passport ?? false),
     examReadiness,
+    examScores: parseJsonField<ExamScoresMap>(row.exam_scores, {}),
     profileStrength:
       row.profile_strength !== null && row.profile_strength !== undefined
         ? Number(row.profile_strength)
@@ -111,7 +132,7 @@ export function mapRowToProfile(row: Row): StudentProfile {
   };
 }
 
-export function mapProfileToRow(userId: string, profile: StudentProfile) {
+export function mapProfileToCoreRow(userId: string, profile: StudentProfile) {
   return {
     id: userId,
     full_name: profile.fullName?.trim() || null,
@@ -127,7 +148,14 @@ export function mapProfileToRow(userId: string, profile: StudentProfile) {
   };
 }
 
-export function mapScholarshipToRow(s: Scholarship) {
+export function mapProfileToRow(userId: string, profile: StudentProfile) {
+  return {
+    ...mapProfileToCoreRow(userId, profile),
+    exam_scores: profile.examScores ?? {},
+  };
+}
+
+export function mapScholarshipToCoreRow(s: Scholarship) {
   const slug = s.slug || s.id;
   const level: DegreeLevel = s.degreeLevels[0] ?? "UG";
   const scholarshipType: ScholarshipType =
@@ -170,8 +198,22 @@ export function mapScholarshipToRow(s: Scholarship) {
     ),
     roadmap_steps: s.roadmapTimeline,
     official_url: s.officialUrl,
-    last_verified_date: s.lastVerifiedDate ?? "2026-12-17",
+    last_verified_date: s.lastVerifiedDate ?? "2026-12-18",
     is_active: true,
+  };
+}
+
+export function mapScholarshipToRow(s: Scholarship) {
+  return {
+    ...mapScholarshipToCoreRow(s),
+    detailed_overview: s.detailedOverview ?? s.summary,
+    acceptance_rate: s.acceptanceRate ?? "~10–15% (Estimated)",
+    competition_level: s.competitionLevel ?? "High",
+    official_contacts: s.officialContacts ?? null,
+    step_by_step_guidance: s.stepByStepGuidance ?? [],
+    selection_tips: s.selectionTips ?? [],
+    living_cost_coverage: s.livingCostCoverage ?? null,
+    exam_requirements: s.examRequirements ?? DEFAULT_EXAM_REQUIREMENTS,
   };
 }
 
@@ -225,6 +267,29 @@ function mapRequiredDocuments(
   });
 }
 
+function buildFallbackContacts(
+  officialUrl: string,
+  universityOrBody: string
+): OfficialContacts {
+  let domain = "official portal";
+  let origin = officialUrl;
+  try {
+    const u = new URL(officialUrl);
+    domain = u.hostname;
+    origin = u.origin;
+  } catch {
+    // keep raw
+  }
+  return {
+    official_portal: officialUrl,
+    admissions_email: `Use official inquiry form on ${domain}`,
+    helpdesk_url: origin,
+    international_office_note: `Verify India-specific academic equivalency & deadlines with ${
+      universityOrBody || "the International Admissions Office"
+    }.`,
+  };
+}
+
 export function mapRowToScholarship(row: Row): Scholarship {
   const slug = String(row.slug ?? row.id ?? "");
   const seedFallback = SEED_BY_SLUG.get(slug);
@@ -252,6 +317,10 @@ export function mapRowToScholarship(row: Row): Scholarship {
     code: seedFallback?.countryCode ?? "GL",
     flag: seedFallback?.flagEmoji ?? "🎓",
   };
+
+  const universityOrBody = String(
+    row.target_university ?? seedFallback?.universityOrBody ?? ""
+  );
 
   const requiredExams = parseJsonField<RequiredExam[]>(
     row.required_exams,
@@ -288,6 +357,44 @@ export function mapRowToScholarship(row: Row): Scholarship {
       "Check important dates");
 
   const maxIncomeRaw = row.max_income_inr;
+  const officialUrl = String(
+    row.official_url ?? seedFallback?.officialUrl ?? ""
+  );
+
+  const rawComp = String(
+    row.competition_level ?? seedFallback?.competitionLevel ?? "High"
+  );
+  const competitionLevel: CompetitionLevel =
+    rawComp === "Very High" ||
+    rawComp === "Moderate" ||
+    rawComp === "Accessible"
+      ? rawComp
+      : "High";
+
+  const officialContacts = parseJsonField<OfficialContacts>(
+    row.official_contacts,
+    seedFallback?.officialContacts ??
+      buildFallbackContacts(officialUrl, universityOrBody)
+  );
+
+  const stepByStepGuidance = parseJsonField<StepGuidance[]>(
+    row.step_by_step_guidance,
+    seedFallback?.stepByStepGuidance ?? []
+  );
+
+  const selectionTips = parseJsonField<string[]>(
+    row.selection_tips,
+    seedFallback?.selectionTips ?? [
+      "Verify passport validity (18+ months) before portal opening.",
+      "Tailor your SOP with quantified academic & project outcomes.",
+    ]
+  );
+
+  const summary =
+    seedFallback?.summary ??
+    `${country} (${universityOrBody}) · ${String(
+      row.annual_stipend_text ?? ""
+    )}`;
 
   return {
     id: String(row.id),
@@ -297,9 +404,7 @@ export function mapRowToScholarship(row: Row): Scholarship {
     country,
     countryCode: countryMeta.code,
     flagEmoji: countryMeta.flag,
-    universityOrBody: String(
-      row.target_university ?? seedFallback?.universityOrBody ?? ""
-    ),
+    universityOrBody,
     scholarshipType,
     fundingType,
     degreeLevels: [level],
@@ -338,11 +443,7 @@ export function mapRowToScholarship(row: Row): Scholarship {
     primaryExamLabel,
     requiresMandatoryExam,
     deadlineLabel,
-    summary:
-      seedFallback?.summary ??
-      `${country} (${String(row.target_university ?? "")}) · ${String(
-        row.annual_stipend_text ?? ""
-      )}`,
+    summary,
     importantDates,
     requiredExams,
     requiredDocuments: mapRequiredDocuments(
@@ -350,10 +451,33 @@ export function mapRowToScholarship(row: Row): Scholarship {
       seedFallback
     ),
     roadmapTimeline,
-    officialUrl: String(row.official_url ?? seedFallback?.officialUrl ?? ""),
+    officialUrl,
     lastVerifiedDate: row.last_verified_date
       ? String(row.last_verified_date)
       : undefined,
+    detailedOverview: String(
+      row.detailed_overview ?? seedFallback?.detailedOverview ?? summary
+    ),
+    acceptanceRate: String(
+      row.acceptance_rate ??
+        seedFallback?.acceptanceRate ??
+        "~10–18% (Estimated)"
+    ),
+    competitionLevel,
+    officialContacts,
+    stepByStepGuidance,
+    selectionTips,
+    livingCostCoverage: String(
+      row.living_cost_coverage ??
+        seedFallback?.livingCostCoverage ??
+        `${String(row.annual_stipend_text ?? "Check portal for living stipend")} · Upfront buffer ~₹${Number(
+          row.upfront_buffer_inr ?? 0
+        ).toLocaleString("en-IN")}`
+    ),
+    examRequirements: parseJsonField<ExamRequirements>(
+      row.exam_requirements,
+      seedFallback?.examRequirements ?? DEFAULT_EXAM_REQUIREMENTS
+    ),
   };
 }
 
@@ -395,9 +519,7 @@ export async function getStudentProfile(
 ): Promise<StudentProfile | null> {
   const { data, error } = await supabase
     .from("student_profiles")
-    .select(
-      "id, full_name, current_education, target_level, target_field, target_intake, percentage, family_income_inr, has_passport, exams_status, profile_strength"
-    )
+    .select("*")
     .eq("id", userId)
     .maybeSingle();
 
@@ -413,23 +535,36 @@ export async function upsertStudentProfile(
   userId: string,
   profile: StudentProfile
 ): Promise<{ error: string | null }> {
-  const row = mapProfileToRow(userId, profile);
+  const richRow = mapProfileToRow(userId, profile);
   const { error } = await supabase
     .from("student_profiles")
-    .upsert(row, { onConflict: "id" });
+    .upsert(richRow, { onConflict: "id" });
 
-  return { error: error ? error.message : null };
+  if (!error) {
+    return { error: null };
+  }
+
+  // Graceful fallback if migration 003 hasn't added exam_scores column yet
+  if (
+    error.message.includes("exam_scores") ||
+    error.message.includes("schema cache")
+  ) {
+    const coreRow = mapProfileToCoreRow(userId, profile);
+    const { error: coreErr } = await supabase
+      .from("student_profiles")
+      .upsert(coreRow, { onConflict: "id" });
+    return { error: coreErr ? coreErr.message : null };
+  }
+
+  return { error: error.message };
 }
-
-const SCHOLARSHIP_SELECT_COLUMNS =
-  "id, slug, name, country, target_university, level, scholarship_type, min_percentage, avg_selected_percentage, max_income_inr, passport_required_for_exam, application_fee_inr, tuition_waiver_percent, annual_stipend_text, upfront_buffer_inr, other_benefits, required_exams, important_dates, required_documents, roadmap_steps, official_url, last_verified_date, is_active, created_at";
 
 export async function fetchScholarships(
   supabase: SupabaseClient
 ): Promise<{ scholarships: Scholarship[]; error: string | null }> {
   const { data, error } = await supabase
     .from("scholarships")
-    .select(SCHOLARSHIP_SELECT_COLUMNS)
+    .select("*")
     .eq("is_active", true)
     .order("upfront_buffer_inr", { ascending: true });
 
@@ -450,7 +585,7 @@ export async function fetchScholarshipByIdOrSlug(
   const isUuid = UUID_REGEX.test(idOrSlug);
   const query = supabase
     .from("scholarships")
-    .select(SCHOLARSHIP_SELECT_COLUMNS)
+    .select("*")
     .eq("is_active", true);
 
   const { data, error } = isUuid
@@ -470,21 +605,28 @@ export async function fetchScholarshipByIdOrSlug(
 export async function fetchUserShortlists(
   supabase: SupabaseClient,
   userId: string
-): Promise<Record<string, Record<string, boolean>>> {
+): Promise<Record<string, UserShortlistEntry>> {
   const { data, error } = await supabase
     .from("user_shortlists")
-    .select("scholarship_id, completed_steps")
+    .select("*")
     .eq("user_id", userId);
 
   if (error || !data) {
     return {};
   }
 
-  const result: Record<string, Record<string, boolean>> = {};
+  const result: Record<string, UserShortlistEntry> = {};
   for (const row of data as Row[]) {
     const sid = String(row.scholarship_id ?? "");
     if (sid) {
-      result[sid] = normalizeCompletedSteps(row.completed_steps);
+      result[sid] = {
+        status: normalizeApplicationStatus(row.status),
+        completedSteps: normalizeCompletedSteps(row.completed_steps),
+        aiRoadmap: parseJsonField<AiRoadmapMilestone[] | null>(
+          row.ai_roadmap,
+          null
+        ),
+      };
     }
   }
   return result;
@@ -494,21 +636,34 @@ export async function fetchUserShortlistByScholarship(
   supabase: SupabaseClient,
   userId: string,
   scholarshipId: string
-): Promise<{ shortlisted: boolean; completedSteps: Record<string, boolean> }> {
+): Promise<{
+  shortlisted: boolean;
+  status: ApplicationStatus;
+  completedSteps: Record<string, boolean>;
+  aiRoadmap: AiRoadmapMilestone[] | null;
+}> {
   const { data, error } = await supabase
     .from("user_shortlists")
-    .select("scholarship_id, completed_steps")
+    .select("*")
     .eq("user_id", userId)
     .eq("scholarship_id", scholarshipId)
     .maybeSingle();
 
   if (error || !data) {
-    return { shortlisted: false, completedSteps: {} };
+    return {
+      shortlisted: false,
+      status: "Not Started",
+      completedSteps: {},
+      aiRoadmap: null,
+    };
   }
 
+  const row = data as Row;
   return {
     shortlisted: true,
-    completedSteps: normalizeCompletedSteps((data as Row).completed_steps),
+    status: normalizeApplicationStatus(row.status),
+    completedSteps: normalizeCompletedSteps(row.completed_steps),
+    aiRoadmap: parseJsonField<AiRoadmapMilestone[] | null>(row.ai_roadmap, null),
   };
 }
 
@@ -520,20 +675,36 @@ export async function saveShortlist(
   options?: {
     calculatedScore?: number;
     chancesLabel?: ChancesTier;
+    status?: ApplicationStatus;
+    aiRoadmap?: AiRoadmapMilestone[] | null;
   }
 ): Promise<{ error: string | null }> {
-  const payload = {
+  const basePayload = {
     user_id: userId,
     scholarship_id: scholarshipId,
     calculated_score: options?.calculatedScore ?? null,
     chances_label: options?.chancesLabel ?? null,
-    status: "SHORTLISTED",
+    status: options?.status ?? "Shortlisted",
     completed_steps: toCompletedStepsArray(completedSteps),
   };
 
+  if (options?.aiRoadmap) {
+    const { error: richErr } = await supabase
+      .from("user_shortlists")
+      .upsert(
+        { ...basePayload, ai_roadmap: options.aiRoadmap },
+        { onConflict: "user_id,scholarship_id" }
+      );
+    if (!richErr) return { error: null };
+    // Fall back to basePayload if migration 002 hasn't added ai_roadmap column yet
+    if (!richErr.message.includes("ai_roadmap")) {
+      return { error: richErr.message };
+    }
+  }
+
   const { error } = await supabase
     .from("user_shortlists")
-    .upsert(payload, { onConflict: "user_id,scholarship_id" });
+    .upsert(basePayload, { onConflict: "user_id,scholarship_id" });
 
   return { error: error ? error.message : null };
 }

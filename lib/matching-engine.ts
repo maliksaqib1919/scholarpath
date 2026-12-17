@@ -1,4 +1,5 @@
 import scholarshipsData from "@/data/scholarships.json";
+import { evaluateExamMatch, hasAnyExamTaken } from "./exam-matcher";
 import { formatINR } from "./format";
 import {
   ChancesTier,
@@ -34,7 +35,6 @@ function computeIncomeScore(
     return clamp(Math.round(100 - ratio * 35), 60, 100);
   }
 
-  // Merit-based (or Hybrid without explicit cap): evaluates upfront buffer comfort
   const buffer = scholarship.upfrontBufferINR;
   if (buffer <= 50000) return 90;
   if (income >= buffer * 3) return 90;
@@ -44,15 +44,27 @@ function computeIncomeScore(
 
 function computeExamScore(
   profile: StudentProfile,
-  scholarship: Scholarship
+  scholarship: Scholarship,
+  examScoreDelta: number,
+  meetsAllExamRequirements: boolean
 ): number {
+  let base: number;
   if (profile.examReadiness === "Completed") {
-    return 95;
+    base = 92;
+  } else if (profile.examReadiness === "Planned") {
+    base = scholarship.requiresMandatoryExam ? 66 : 78;
+  } else {
+    base = scholarship.requiresMandatoryExam ? 30 : 54;
   }
-  if (profile.examReadiness === "Planned") {
-    return scholarship.requiresMandatoryExam ? 68 : 78;
+
+  if (hasAnyExamTaken(profile.examScores)) {
+    if (meetsAllExamRequirements && examScoreDelta > 0) {
+      base = Math.max(base, 86);
+    }
+    base += examScoreDelta;
   }
-  return scholarship.requiresMandatoryExam ? 28 : 52;
+
+  return clamp(Math.round(base), 12, 100);
 }
 
 function computeAcademicsScore(
@@ -162,10 +174,16 @@ export function evaluateScholarship(
   }
 
   const eligible = hardFilterFailures.length === 0;
+  const examMatch = evaluateExamMatch(profile, scholarship);
 
   const scoreBreakdown: ScoreBreakdown = {
     incomeScore: computeIncomeScore(profile, scholarship),
-    examScore: computeExamScore(profile, scholarship),
+    examScore: computeExamScore(
+      profile,
+      scholarship,
+      examMatch.examScoreDelta,
+      examMatch.meetsAllExamRequirements
+    ),
     academicsScore: computeAcademicsScore(profile, scholarship),
     profileScore: computeProfileScore(profile, scholarship),
   };
@@ -205,16 +223,11 @@ export function evaluateScholarship(
         : `Meets ${scholarship.minPercentage}%+ academic cutoff`
     );
   }
+  if (examMatch.meetsAllExamRequirements) {
+    highlights.push("Exam criteria satisfied");
+  }
   if (scholarship.upfrontBufferINR <= 60000) {
     highlights.push("Low upfront buffer required");
-  }
-  if (profile.examReadiness === "Completed") {
-    highlights.push("Exam readiness gives strong early advantage");
-  } else if (
-    profile.examReadiness === "Not Started" &&
-    scholarship.requiresMandatoryExam
-  ) {
-    highlights.push(`Start ${scholarship.primaryExamLabel} prep soon`);
   }
 
   return {
@@ -226,6 +239,7 @@ export function evaluateScholarship(
     chancesTier,
     scoreBreakdown,
     highlights,
+    examMatch,
   };
 }
 

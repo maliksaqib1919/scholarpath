@@ -46,8 +46,9 @@ export default async function ScholarshipDetailPage({
         userId={user.id}
         scholarship={scholarship}
         initialProfile={profile}
-        initialShortlisted={shortlistState.shortlisted}
+        initialStatus={shortlistState.status}
         initialCheckedDocs={shortlistState.completedSteps}
+        initialAiRoadmap={shortlistState.aiRoadmap}
       />
     </div>
   );

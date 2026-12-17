@@ -2,6 +2,37 @@ import { StudentProfile } from "./types";
 
 const PROFILE_KEY = "scholarpath_student_profile_v1";
 const DOCS_KEY_PREFIX = "scholarpath_docs_checklist_v1_";
+const EXAM_SCORES_KEY_PREFIX = "scholarpath_exam_scores_v1_";
+
+export function loadLocalExamScores(
+  userId: string
+): StudentProfile["examScores"] {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(
+      `${EXAM_SCORES_KEY_PREFIX}${userId}`
+    );
+    if (!raw) return {};
+    return JSON.parse(raw) as StudentProfile["examScores"];
+  } catch {
+    return {};
+  }
+}
+
+export function saveLocalExamScores(
+  userId: string,
+  scores: StudentProfile["examScores"]
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      `${EXAM_SCORES_KEY_PREFIX}${userId}`,
+      JSON.stringify(scores ?? {})
+    );
+  } catch {
+    // Ignore
+  }
+}
 
 export const DEFAULT_SAMPLE_PROFILE: StudentProfile = {
   fullName: "Aarav Sharma",

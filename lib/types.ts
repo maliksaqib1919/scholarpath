@@ -8,6 +8,65 @@ export type FundingType = "need-based" | "merit-based" | "hybrid";
 
 export type ChancesTier = "High" | "Medium" | "Low";
 
+export type CompetitionLevel = "Very High" | "High" | "Moderate" | "Accessible";
+
+export type ApplicationStatus =
+  | "Not Started"
+  | "Shortlisted"
+  | "In Progress"
+  | "Submitted";
+
+export type PriorityTier =
+  | "MUST_APPLY"
+  | "STRONG_MATCH"
+  | "DREAM_REACH"
+  | "SAFE_BACKUP";
+
+export type ExamKey =
+  | "ielts"
+  | "toefl"
+  | "det"
+  | "sat"
+  | "gre"
+  | "gmat"
+  | "gate"
+  | "cents_jee";
+
+export interface ExamScoreEntry {
+  taken: boolean;
+  score?: number;
+}
+
+export type ExamScoresMap = Partial<Record<ExamKey, ExamScoreEntry>>;
+
+export interface ExamRequirements {
+  ielts_min: number | null;
+  toefl_min: number | null;
+  det_min: number | null;
+  sat_min: number | null;
+  gre_required: boolean;
+  gre_min: number | null;
+  gmat_required: boolean;
+  gmat_min: number | null;
+  gate_accepted: boolean;
+  cents_min: number | null;
+  jee_accepted: boolean;
+  no_exam_or_waiver: boolean;
+  waiver_note: string;
+}
+
+export interface ExamMicroBadge {
+  status: "pass" | "warn" | "info";
+  text: string;
+}
+
+export interface ExamMatchSummary {
+  meetsAllExamRequirements: boolean;
+  noExamOrWaiver: boolean;
+  examScoreDelta: number;
+  microBadges: ExamMicroBadge[];
+}
+
 export interface StudentProfile {
   fullName?: string;
   currentEducation: string;
@@ -18,6 +77,7 @@ export interface StudentProfile {
   annualFamilyIncomeINR: number;
   hasPassport: boolean;
   examReadiness: ExamReadiness;
+  examScores?: ExamScoresMap;
   profileStrength?: number;
 }
 
@@ -47,6 +107,29 @@ export interface RoadmapMilestone {
   title: string;
   phase: "Preparation" | "Application" | "Assessment" | "Visa & Travel";
   tasks: string[];
+}
+
+export interface OfficialContacts {
+  official_portal: string;
+  admissions_email: string;
+  helpdesk_url: string;
+  international_office_note: string;
+}
+
+export interface StepGuidance {
+  step_number: number;
+  phase: string;
+  title: string;
+  description: string;
+  estimated_time: string;
+}
+
+export interface AiRoadmapMilestone {
+  id: string;
+  timeframe: string;
+  phase: string;
+  title: string;
+  actionItems: string[];
 }
 
 export interface Scholarship {
@@ -85,6 +168,14 @@ export interface Scholarship {
   roadmapTimeline: RoadmapMilestone[];
   officialUrl: string;
   lastVerifiedDate?: string;
+  detailedOverview: string;
+  acceptanceRate: string;
+  competitionLevel: CompetitionLevel;
+  officialContacts: OfficialContacts;
+  stepByStepGuidance: StepGuidance[];
+  selectionTips: string[];
+  livingCostCoverage: string;
+  examRequirements: ExamRequirements;
 }
 
 export interface ScoreBreakdown {
@@ -103,4 +194,20 @@ export interface MatchResult {
   chancesTier: ChancesTier;
   scoreBreakdown: ScoreBreakdown;
   highlights: string[];
+  examMatch: ExamMatchSummary;
+}
+
+export interface AiPriorityInfo {
+  priorityTier: PriorityTier;
+  priorityLabel: string;
+  priorityScore: number;
+  aiReason: string;
+  daysLeft: number | null;
+  deadlineBadgeText: string;
+}
+
+export interface UserShortlistEntry {
+  status: ApplicationStatus;
+  completedSteps: Record<string, boolean>;
+  aiRoadmap?: AiRoadmapMilestone[] | null;
 }
