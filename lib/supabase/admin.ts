@@ -1,4 +1,5 @@
 import { createClient as createSupabaseJsClient } from "@supabase/supabase-js";
+import { isAdminEmail } from "@/lib/auth/admin";
 import { getSupabaseEnv } from "./env";
 import { createClient as createServerClient } from "./server";
 
@@ -14,6 +15,15 @@ export async function getAuthorizedWriteClient() {
       client: null,
       error: "Authentication required.",
       status: 401 as const,
+    };
+  }
+
+  if (!isAdminEmail(user.email)) {
+    return {
+      user: null,
+      client: null,
+      error: "Forbidden: Admin access is restricted to the administrator account.",
+      status: 403 as const,
     };
   }
 

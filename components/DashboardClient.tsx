@@ -532,7 +532,7 @@ export function DashboardClient({
   const showingEnd = Math.min(safePage * PAGE_SIZE, totalMatches);
 
   return (
-    <div className="space-y-6 pb-20">
+    <div className="space-y-6 pb-36 sm:pb-24">
       {/* Top Profile Summary Header */}
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
         <div>
@@ -1118,20 +1118,20 @@ export function DashboardClient({
 
       {/* Floating Bottom Compare Tray */}
       {comparedItems.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-white shadow-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-300">
+        <div className="fixed bottom-3 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-slate-700/80 bg-slate-900 p-3.5 text-white shadow-2xl sm:bottom-4 sm:w-[calc(100%-2rem)] sm:px-4 sm:py-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-indigo-300">
                 <GitCompare className="h-4 w-4" />
                 Compare ({comparedItems.length}/4):
               </span>
               {comparedItems.map((item) => (
                 <span
                   key={item.slug}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-white"
                 >
                   <span>{item.flagEmoji}</span>
-                  <span className="max-w-[130px] truncate">
+                  <span className="max-w-[115px] truncate sm:max-w-[130px]">
                     {item.shortName}
                   </span>
                   <button
@@ -1146,11 +1146,11 @@ export function DashboardClient({
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => persistCompare([])}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white"
+                className="min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white"
               >
                 Clear
               </button>
@@ -1166,7 +1166,7 @@ export function DashboardClient({
                 onClick={(e) => {
                   if (comparedItems.length < 2) e.preventDefault();
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition sm:flex-none ${
                   comparedItems.length >= 2
                     ? "bg-indigo-600 text-white hover:bg-indigo-500"
                     : "cursor-not-allowed bg-white/10 text-slate-400"

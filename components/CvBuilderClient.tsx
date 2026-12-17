@@ -106,6 +106,7 @@ export function CvBuilderClient({
   const [cvSource, setCvSource] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
 
   const handleScholarshipChange = (nextSlug: string) => {
     setSelectedSlug(nextSlug);
@@ -141,6 +142,7 @@ export function CvBuilderClient({
       }
       setCv(data.cv);
       setCvSource(data.source ?? null);
+      setMobileView("preview");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Network error generating CV."
@@ -278,10 +280,40 @@ export function CvBuilderClient({
         </div>
       )}
 
+      {/* Mobile Edit / Preview Toggle Tab (< xl) */}
+      <div className="no-print grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm xl:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView("edit")}
+          className={`min-h-[44px] rounded-xl text-xs font-semibold transition ${
+            mobileView === "edit"
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          1. Edit Details
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("preview")}
+          className={`min-h-[44px] rounded-xl text-xs font-semibold transition ${
+            mobileView === "preview"
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          2. Live A4 Preview
+        </button>
+      </div>
+
       {/* Main 2-Column Workspace */}
       <div className="cv-print-container grid grid-cols-1 gap-6 xl:grid-cols-[420px_1fr]">
         {/* Left Controls Panel (Hidden on Print) */}
-        <aside className="no-print space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <aside
+          className={`no-print space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${
+            mobileView === "edit" ? "block" : "hidden xl:block"
+          }`}
+        >
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-slate-700">
               Target Scholarship / University
@@ -345,7 +377,7 @@ export function CvBuilderClient({
 
           {/* Student Inputs */}
           <div className="space-y-3 border-t border-slate-100 pt-4">
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-[11px] font-semibold text-slate-600">
                   Full Name
@@ -374,7 +406,7 @@ export function CvBuilderClient({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-[11px] font-semibold text-slate-600">
                   Email
@@ -403,7 +435,7 @@ export function CvBuilderClient({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-[11px] font-semibold text-slate-600">
                   School / University
@@ -513,7 +545,11 @@ export function CvBuilderClient({
         </aside>
 
         {/* Right: AdCom Notes + Live Editable A4 Print Preview */}
-        <div className="cv-print-container space-y-4">
+        <div
+          className={`cv-print-container space-y-4 ${
+            mobileView === "preview" ? "block" : "hidden xl:block"
+          }`}
+        >
           {/* AdCom Guidance Banner (hidden on print) */}
           <div className="no-print rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -540,7 +576,7 @@ export function CvBuilderClient({
           </div>
 
           {/* A4 Paper Preview */}
-          <div className="cv-print-sheet mx-auto w-full max-w-[794px] rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-11">
+          <div className="cv-print-sheet mx-auto w-full max-w-[794px] break-words rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8 lg:p-11">
             {/* Header */}
             <header
               className={`border-b pb-4 ${
@@ -612,7 +648,7 @@ export function CvBuilderClient({
                     key={idx}
                     className={
                       formatStyle === "EUROPASS"
-                        ? "grid grid-cols-[125px_1fr] gap-4"
+                        ? "grid grid-cols-1 gap-1 sm:grid-cols-[125px_1fr] sm:gap-4 print:grid-cols-[125px_1fr] print:gap-4"
                         : ""
                     }
                   >

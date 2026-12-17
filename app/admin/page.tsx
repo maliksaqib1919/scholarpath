@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AdminClient } from "@/components/AdminClient";
 import { Navbar } from "@/components/Navbar";
+import { isAdminEmail } from "@/lib/auth/admin";
 import { fetchScholarships } from "@/lib/supabase/db";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,8 +13,8 @@ export default async function AdminPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/login?next=/admin");
+  if (!user || !isAdminEmail(user.email)) {
+    redirect("/dashboard");
   }
 
   const { scholarships, error } = await fetchScholarships(supabase);

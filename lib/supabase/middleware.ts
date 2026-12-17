@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail } from "@/lib/auth/admin";
 import { getSupabaseEnv } from "./env";
 
 function redirectWithCookies(url: URL, sourceResponse: NextResponse): NextResponse {
@@ -50,7 +51,15 @@ export async function updateSession(request: NextRequest) {
   const isPublicPath =
     pathname.startsWith("/login") ||
     pathname.startsWith("/auth") ||
-    pathname.startsWith("/api/seed");
+    pathname.startsWith("/api/seed") ||
+    pathname.startsWith("/api/admin");
+
+  if (pathname.startsWith("/admin") && (!user || !isAdminEmail(user.email))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    url.search = "";
+    return redirectWithCookies(url, supabaseResponse);
+  }
 
   if (!user && !isPublicPath) {
     const url = request.nextUrl.clone();

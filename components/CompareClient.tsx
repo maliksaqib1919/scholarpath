@@ -355,7 +355,7 @@ export function CompareClient({
           <table className="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
             <thead className="bg-slate-50">
               <tr>
-                <th className="w-44 px-4 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th className="sticky left-0 z-10 w-36 min-w-[136px] bg-slate-50 px-3 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:w-44 sm:px-4">
                   Comparison Factor
                 </th>
                 {compared.map(({ scholarship }) => (
@@ -383,7 +383,7 @@ export function CompareClient({
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   AI Priority &amp; Chances
                 </td>
                 {compared.map(({ scholarship, match, priority }) => (
@@ -406,7 +406,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Country &amp; Level
                 </td>
                 {compared.map(({ scholarship }) => (
@@ -423,7 +423,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Stipend &amp; Tuition
                 </td>
                 {compared.map(({ scholarship }) => (
@@ -442,7 +442,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Living Cost &amp; Upfront Buffer
                 </td>
                 {compared.map(({ scholarship }) => (
@@ -458,7 +458,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Acceptance &amp; Competition
                 </td>
                 {compared.map(({ scholarship }) => (
@@ -475,7 +475,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Deadline &amp; Countdown
                 </td>
                 {compared.map(({ scholarship, priority }) => (
@@ -491,7 +491,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Required Documents
                 </td>
                 {compared.map(({ scholarship }) => (
@@ -509,7 +509,7 @@ export function CompareClient({
               </tr>
 
               <tr>
-                <td className="px-4 py-3.5 font-semibold text-slate-700">
+                <td className="sticky left-0 z-10 bg-white px-3 py-3.5 font-semibold text-slate-700 shadow-[4px_0_8px_-4px_rgba(15,23,42,0.08)] sm:px-4">
                   Official Contacts
                 </td>
                 {compared.map(({ scholarship }) => (

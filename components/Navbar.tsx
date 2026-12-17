@@ -12,9 +12,12 @@ import {
   Loader2,
   LogIn,
   LogOut,
+  Menu,
   ShieldCheck,
   UserCheck,
+  X,
 } from "lucide-react";
+import { isAdminEmail } from "@/lib/auth/admin";
 import { createClient } from "@/lib/supabase/client";
 
 interface NavbarProps {
@@ -28,6 +31,7 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
     initialUserEmail
   );
   const [loggingOut, setLoggingOut] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -51,12 +55,17 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
     };
   }, [initialUserEmail]);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
       const supabase = createClient();
       await supabase.auth.signOut();
       setUserEmail(null);
+      setMobileMenuOpen(false);
       router.push("/login");
       router.refresh();
     } finally {
@@ -97,29 +106,33 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
       icon: FileText,
       active: pathname.startsWith("/cv-builder"),
     },
-    {
-      href: "/admin",
-      label: "Admin",
-      icon: ShieldCheck,
-      active: pathname.startsWith("/admin"),
-    },
+    ...(isAdminEmail(userEmail)
+      ? [
+          {
+            href: "/admin",
+            label: "Admin",
+            icon: ShieldCheck,
+            active: pathname.startsWith("/admin"),
+          },
+        ]
+      : []),
   ];
 
   const isLoggedIn = Boolean(userEmail);
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href={isLoggedIn ? "/dashboard" : "/login"}
-          className="flex items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-90"
+          className="flex min-w-0 items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-90"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
             <Compass className="h-5 w-5" />
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
+              <span className="truncate text-base font-bold tracking-tight text-slate-900">
                 ScholarPath
               </span>
               <span className="hidden rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200 sm:inline-block">
@@ -132,7 +145,8 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-1.5">
+        {/* Desktop Nav (>= md) */}
+        <nav className="hidden items-center gap-1.5 md:flex">
           {isLoggedIn ? (
             <>
               {navItems.map((item) => {
@@ -141,14 +155,14 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors lg:text-sm ${
                       item.active
                         ? "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200"
                         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
-                    <span className="hidden md:inline">{item.label}</span>
+                    <span>{item.label}</span>
                   </Link>
                 );
               })}
@@ -161,21 +175,21 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60 sm:px-3 sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60 lg:text-sm"
               >
                 {loggingOut ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
                   <LogOut className="h-4 w-4" />
                 )}
-                <span className="hidden sm:inline">Logout</span>
+                <span>Logout</span>
               </button>
             </>
           ) : (
             pathname !== "/login" && (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700 sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
               >
                 <LogIn className="h-4 w-4" />
                 <span>Sign In</span>
@@ -183,7 +197,80 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
             )
           )}
         </nav>
+
+        {/* Mobile Controls (< md) */}
+        <div className="flex items-center gap-2 md:hidden">
+          {isLoggedIn ? (
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+          ) : (
+            pathname !== "/login" && (
+              <Link
+                href="/login"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Sign In</span>
+              </Link>
+            )
+          )}
+        </div>
       </div>
+
+      {/* Slide-Down Mobile Menu (< md) */}
+      {isLoggedIn && mobileMenuOpen && (
+        <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-3 shadow-lg md:hidden">
+          <div className="mb-3 truncate rounded-xl bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
+            Signed in as <strong className="text-slate-900">{userEmail}</strong>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                    item.active
+                      ? "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200"
+                      : "text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="mt-1 flex min-h-[44px] w-full items-center gap-3 rounded-xl border border-rose-200 bg-rose-50/60 px-3.5 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+            >
+              {loggingOut ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <LogOut className="h-4 w-4 shrink-0" />
+              )}
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

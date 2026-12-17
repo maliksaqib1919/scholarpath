@@ -297,8 +297,24 @@ export function AiAdvisorDrawer({
     [input, messages, playVoiceReply, profile, scholarship, sending, voiceLang]
   );
 
+  const unlockMobileSpeech = useCallback(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const primer = new SpeechSynthesisUtterance(" ");
+      primer.volume = 0;
+      primer.rate = 1;
+      window.speechSynthesis.speak(primer);
+    } catch {
+      // Ignore if browser blocks silent primer
+    }
+  }, []);
+
   const toggleVoiceListening = () => {
     setVoiceError(null);
+    unlockMobileSpeech();
 
     if (listening) {
       try {
@@ -637,11 +653,14 @@ export function AiAdvisorDrawer({
         </div>
       </aside>
 
-      <div className="fixed bottom-5 right-5 z-40 lg:hidden">
+      <div className="fixed bottom-4 right-4 z-40 lg:hidden">
         <button
           type="button"
-          onClick={() => setMobileOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-700"
+          onClick={() => {
+            unlockMobileSpeech();
+            setMobileOpen(true);
+          }}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-700"
         >
           <MessageSquare className="h-4 w-4" />
           Voice &amp; AI Helper
@@ -649,8 +668,20 @@ export function AiAdvisorDrawer({
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-sm lg:hidden">
-          <div className="h-full w-full max-w-md p-3">{panelContent}</div>
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-slate-900/50 backdrop-blur-sm lg:hidden"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileOpen(false);
+          }}
+        >
+          <div className="flex h-[85vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl">
+            <div className="flex justify-center bg-slate-900 pt-2">
+              <span className="h-1 w-10 rounded-full bg-slate-600" />
+            </div>
+            <div className="min-h-0 flex-1 [&>div]:rounded-none [&>div]:border-0">
+              {panelContent}
+            </div>
+          </div>
         </div>
       )}
     </>

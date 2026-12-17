@@ -449,7 +449,7 @@ export function RoadmapDetailClient({
           </section>
 
           {/* 4-Tab Navigation */}
-          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:flex sm:flex-wrap">
             {(
               [
                 {
