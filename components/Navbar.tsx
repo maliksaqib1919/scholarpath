@@ -15,6 +15,7 @@ import {
   Menu,
   ShieldCheck,
   UserCheck,
+  Users,
   X,
 } from "lucide-react";
 import { isAdminEmail } from "@/lib/auth/admin";
@@ -105,6 +106,12 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
       label: "CV Builder",
       icon: FileText,
       active: pathname.startsWith("/cv-builder"),
+    },
+    {
+      href: "/community",
+      label: "Community",
+      icon: Users,
+      active: pathname.startsWith("/community"),
     },
     ...(isAdminEmail(userEmail)
       ? [

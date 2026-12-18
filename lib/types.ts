@@ -255,3 +255,36 @@ export interface UniversityMatchResult {
   examStatusText: string;
 }
 
+export type CommunityCategory =
+  | "Admit / Result"
+  | "Scholarship Tips"
+  | "SOP & CV Review"
+  | "Exam Prep"
+  | "Visa & Finance"
+  | "Doubts";
+
+export interface CommunityPost {
+  id: string;
+  user_id: string | null;
+  author_name: string;
+  author_badge: string;
+  title: string;
+  content: string;
+  category: CommunityCategory;
+  country_tag: string | null;
+  upvotes_count: number;
+  comments_count: number;
+  created_at: string;
+  user_has_upvoted: boolean;
+}
+
+export interface CommunityComment {
+  id: string;
+  post_id: string;
+  user_id: string | null;
+  author_name: string;
+  content: string;
+  created_at: string;
+}
+
+
