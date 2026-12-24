@@ -613,7 +613,7 @@ export function DashboardClient({
                 My Exam Scores
               </div>
               <div className="text-[11px] text-slate-500">
-                Enter IELTS, TOEFL, DET, SAT, GRE, GMAT, GATE, or CEnT-S/JEE to
+                Enter IELTS, TOEFL, DET, SAT, GRE, GMAT, GATE, or CEnT-S to
                 recalculate chances live
               </div>
             </div>

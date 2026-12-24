@@ -92,9 +92,9 @@ export const EXAM_DEFINITIONS: ExamFieldDefinition[] = [
   },
   {
     key: "cents_jee",
-    label: "CEnT-S / JEE",
-    shortLabel: "CEnT-S/JEE",
-    placeholder: "e.g., 42 (or %ile)",
+    label: "CEnT-S",
+    shortLabel: "CEnT-S",
+    placeholder: "e.g., 42",
     min: 0,
     max: 100,
     step: 1,
@@ -359,7 +359,7 @@ export function evaluateExamMatch(
     }
   }
 
-  // 5. CEnT-S / JEE Check
+  // 5. CEnT-S Check
   if (req.cents_min !== null) {
     const centsScore = getNumericScore(scores.cents_jee);
     if (scores.cents_jee?.taken) {
@@ -395,7 +395,7 @@ export function evaluateExamMatch(
     marginBonus += 4;
     microBadges.push({
       status: "pass",
-      text: `✅ JEE / Entrance Score (${scores.cents_jee.score ?? "Taken"})`,
+      text: `✅ CEnT-S / Entrance Score (${scores.cents_jee.score ?? "Taken"})`,
     });
   }
 
