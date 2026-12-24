@@ -20,16 +20,18 @@ export function Footer() {
             </span>
             <span>ScholarPath</span>
           </Link>
-          <p className="text-slate-500">
-            © 2026 ScholarPath • Created by Malik Saqib
+          <p className="text-center text-slate-500 sm:text-left">
+            © 2026 ScholarPath • Created by Malik Saqib &amp; Abdul Hadi Qureshi
           </p>
         </div>
 
         {/* Right: Credit & Social Links */}
         <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-4">
-          <span className="font-medium text-slate-700">
+          <span className="text-center font-medium text-slate-700 sm:text-right">
             Designed &amp; Built by{" "}
-            <span className="font-semibold text-indigo-700">Malik Saqib</span>
+            <span className="font-semibold text-indigo-700">
+              Malik Saqib &amp; Abdul Hadi Qureshi
+            </span>
           </span>
 
           <div className="flex items-center gap-2">

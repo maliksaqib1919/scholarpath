@@ -13,8 +13,11 @@ export const metadata: Metadata = {
   title: "ScholarPath — Overseas Scholarship Roadmap & Eligibility Finder",
   description:
     "Personalized overseas scholarship eligibility engine, upfront cost estimator, and month-by-month roadmap for Indian students.",
-  authors: [{ name: "Malik Saqib", url: "https://github.com/maliksaqib1919" }],
-  creator: "Malik Saqib",
+  authors: [
+    { name: "Malik Saqib", url: "https://github.com/maliksaqib1919" },
+    { name: "Abdul Hadi Qureshi" },
+  ],
+  creator: "Malik Saqib & Abdul Hadi Qureshi",
 };
 
 export default function RootLayout({
