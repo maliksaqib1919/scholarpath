@@ -38,6 +38,8 @@ interface CommunityClientProps {
   migrationPending: boolean;
   initialError: string | null;
   currentUserId: string;
+  currentAccountId?: string | null;
+  currentUsername?: string | null;
   currentUserEmail: string | null;
   authorName: string;
   authorBadge: string;
@@ -81,6 +83,8 @@ export function CommunityClient({
   migrationPending,
   initialError,
   currentUserId,
+  currentAccountId = null,
+  currentUsername = null,
   currentUserEmail,
   authorName,
   authorBadge,
@@ -159,15 +163,23 @@ export function CommunityClient({
 
   const canDeletePost = useCallback(
     (post: CommunityPost) =>
-      userIsAdmin || (post.user_id !== null && post.user_id === currentUserId),
-    [userIsAdmin, currentUserId]
+      userIsAdmin ||
+      (post.user_id !== null && post.user_id === currentUserId) ||
+      (Boolean(currentAccountId) &&
+        post.user_account_id === currentAccountId) ||
+      (Boolean(currentUsername) && post.author_username === currentUsername),
+    [userIsAdmin, currentUserId, currentAccountId, currentUsername]
   );
 
   const canDeleteComment = useCallback(
     (comment: CommunityComment) =>
       userIsAdmin ||
-      (comment.user_id !== null && comment.user_id === currentUserId),
-    [userIsAdmin, currentUserId]
+      (comment.user_id !== null && comment.user_id === currentUserId) ||
+      (Boolean(currentAccountId) &&
+        comment.user_account_id === currentAccountId) ||
+      (Boolean(currentUsername) &&
+        comment.author_username === currentUsername),
+    [userIsAdmin, currentUserId, currentAccountId, currentUsername]
   );
 
   // Load comments & subscribe to real-time updates when a post drawer is open
@@ -214,7 +226,13 @@ export function CommunityClient({
             id: String(r.id),
             post_id: String(r.post_id),
             user_id: r.user_id ? String(r.user_id) : null,
+            user_account_id: r.user_account_id
+              ? String(r.user_account_id)
+              : null,
             author_name: String(r.author_name ?? "Student"),
+            author_username: r.author_username
+              ? String(r.author_username)
+              : null,
             content: String(r.content ?? ""),
             created_at: String(r.created_at ?? new Date().toISOString()),
           };
@@ -283,7 +301,8 @@ export function CommunityClient({
       supabase,
       post.id,
       currentUserId,
-      post.user_has_upvoted
+      post.user_has_upvoted,
+      currentAccountId
     );
 
     if (error) {
@@ -324,7 +343,9 @@ export function CommunityClient({
 
     const { post, error } = await createCommunityPost(supabase, {
       userId: currentUserId,
+      userAccountId: currentAccountId,
       authorName,
+      authorUsername: currentUsername,
       authorBadge,
       title: trimmedTitle,
       content: trimmedContent,
@@ -383,7 +404,9 @@ export function CommunityClient({
     const { comment, error } = await createPostComment(supabase, {
       postId: activePost.id,
       userId: currentUserId,
+      userAccountId: currentAccountId,
       authorName,
+      authorUsername: currentUsername,
       content: trimmed,
     });
     setIsPostingComment(false);
@@ -617,6 +640,11 @@ export function CommunityClient({
                         <span className="text-sm font-semibold text-slate-900">
                           {post.author_name}
                         </span>
+                        {post.author_username && (
+                          <span className="font-mono text-xs text-slate-500">
+                            @{post.author_username}
+                          </span>
+                        )}
                         <span
                           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                             post.author_badge === "Admin"
@@ -923,6 +951,11 @@ export function CommunityClient({
                       <span className="text-sm font-semibold text-slate-900">
                         {activePost.author_name}
                       </span>
+                      {activePost.author_username && (
+                        <span className="font-mono text-xs text-slate-500">
+                          @{activePost.author_username}
+                        </span>
+                      )}
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           activePost.author_badge === "Admin"

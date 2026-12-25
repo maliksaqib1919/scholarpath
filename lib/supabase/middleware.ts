@@ -1,9 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAdminEmail } from "@/lib/auth/admin";
+import {
+  ACCOUNT_ID_COOKIE,
+  ACCOUNT_USERNAME_COOKIE,
+} from "@/lib/auth/session-shared";
 import { getSupabaseEnv } from "./env";
 
-function redirectWithCookies(url: URL, sourceResponse: NextResponse): NextResponse {
+function redirectWithCookies(
+  url: URL,
+  sourceResponse: NextResponse
+): NextResponse {
   const redirectResponse = NextResponse.redirect(url);
   for (const cookie of sourceResponse.cookies.getAll()) {
     redirectResponse.cookies.set(cookie);
@@ -42,37 +49,70 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Always verify user via getUser() rather than trusting unverified cookie claims
+  const { pathname } = request.nextUrl;
+
+  const accountIdCookie = request.cookies.get(ACCOUNT_ID_COOKIE)?.value?.trim();
+  const usernameCookie = request.cookies
+    .get(ACCOUNT_USERNAME_COOKIE)
+    ?.value?.trim();
+  const hasUsernameSession = Boolean(accountIdCookie && usernameCookie);
+
+  // Check Supabase Auth user for Admin route protection & Admin sessions
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const isAdmin = Boolean(user && isAdminEmail(user.email));
 
-  const { pathname } = request.nextUrl;
-  const isPublicPath =
-    pathname.startsWith("/login") ||
+  // Protect /admin routes (except /admin/login)
+  if (pathname === "/admin/login") {
+    if (isAdmin) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin";
+      url.search = "";
+      return redirectWithCookies(url, supabaseResponse);
+    }
+    return supabaseResponse;
+  }
+
+  if (pathname.startsWith("/admin")) {
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.search = "";
+      return redirectWithCookies(url, supabaseResponse);
+    }
+    if (!isAdmin) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard";
+      url.search = "";
+      return redirectWithCookies(url, supabaseResponse);
+    }
+    return supabaseResponse;
+  }
+
+  const isPublicEntryPath =
+    pathname === "/" ||
     pathname.startsWith("/auth") ||
+    pathname.startsWith("/login") ||
     pathname.startsWith("/api/seed") ||
     pathname.startsWith("/api/admin");
 
-  if (pathname.startsWith("/admin") && (!user || !isAdminEmail(user.email))) {
+  const hasStudentOrAdminSession = hasUsernameSession || isAdmin;
+
+  if (!hasStudentOrAdminSession && !isPublicEntryPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.searchParams.set("next", pathname);
+    return redirectWithCookies(url, supabaseResponse);
+  }
+
+  if (
+    hasStudentOrAdminSession &&
+    (pathname.startsWith("/auth") || pathname.startsWith("/login"))
+  ) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";
-    return redirectWithCookies(url, supabaseResponse);
-  }
-
-  if (!user && !isPublicPath) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    if (pathname !== "/") {
-      url.searchParams.set("next", pathname);
-    }
-    return redirectWithCookies(url, supabaseResponse);
-  }
-
-  if (user && pathname.startsWith("/login")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/";
     return redirectWithCookies(url, supabaseResponse);
   }
 

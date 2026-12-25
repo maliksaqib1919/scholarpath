@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { Navbar } from "@/components/Navbar";
+import { getUnifiedServerSession } from "@/lib/auth/session-server";
 import { fetchScholarships, getStudentProfile } from "@/lib/supabase/db";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,16 +14,14 @@ interface ComparePageProps {
 export default async function ComparePage({ searchParams }: ComparePageProps) {
   const { ids } = await searchParams;
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const session = await getUnifiedServerSession(supabase);
 
-  if (!user) {
-    redirect("/login?next=/compare");
+  if (!session.effectiveUserId) {
+    redirect("/?next=/compare");
   }
 
   const [profile, { scholarships }] = await Promise.all([
-    getStudentProfile(supabase, user.id),
+    getStudentProfile(supabase, session.effectiveUserId),
     fetchScholarships(supabase),
   ]);
 
@@ -35,7 +34,10 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar initialUserEmail={user.email ?? null} />
+      <Navbar
+        initialAccount={session.account}
+        initialUserEmail={session.adminEmail}
+      />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <CompareClient
           scholarships={scholarships}

@@ -9,7 +9,9 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
+  Check,
   CheckCircle2,
+  Copy,
   FileCheck,
   GraduationCap,
   IndianRupee,
@@ -87,23 +89,31 @@ const STEPS = [
 interface OnboardingFormProps {
   userId: string;
   userEmail?: string | null;
+  username?: string | null;
+  displayName?: string | null;
+  isNewAccountWelcome?: boolean;
   initialProfile: StudentProfile | null;
 }
 
 export function OnboardingForm({
   userId,
   userEmail,
+  username,
+  displayName,
+  isNewAccountWelcome = false,
   initialProfile,
 }: OnboardingFormProps) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copiedHandle, setCopiedHandle] = useState(false);
   const hasExistingProfile = Boolean(initialProfile);
 
   const [form, setForm] = useState<StudentProfile>(
     initialProfile ?? {
-      fullName: userEmail ? userEmail.split("@")[0] : "",
+      fullName:
+        displayName || (userEmail ? userEmail.split("@")[0] : ""),
       currentEducation: EDUCATION_OPTIONS[0],
       targetLevel: "UG",
       targetField: "CS/AI",
@@ -193,6 +203,59 @@ export function OnboardingForm({
           Try Sample UG Profile
         </button>
       </div>
+
+      {/* Permanent Username Banner */}
+      {username && (
+        <div
+          className={`mb-6 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+            isNewAccountWelcome
+              ? "border-emerald-200 bg-emerald-50/90"
+              : "border-indigo-200/80 bg-white"
+          }`}
+        >
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Permanent Account Handle (Read-Only)
+            </div>
+            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-slate-800">
+              <span>Your permanent username:</span>
+              <span className="rounded-lg bg-indigo-50 px-2.5 py-0.5 font-mono text-sm font-bold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                @{username}
+              </span>
+              {isNewAccountWelcome && (
+                <span className="text-xs font-medium text-emerald-800">
+                  — Save this to access your data on any device!
+                </span>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(`@${username}`);
+                setCopiedHandle(true);
+                setTimeout(() => setCopiedHandle(false), 2000);
+              } catch {
+                setCopiedHandle(false);
+              }
+            }}
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+          >
+            {copiedHandle ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                Copied!
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                Copy @{username}
+              </>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Error Alert */}
       {error && (

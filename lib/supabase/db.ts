@@ -515,10 +515,71 @@ export function toCompletedStepsArray(
     .map(([docId]) => docId);
 }
 
+async function fetchUserAccountRecord(
+  supabase: SupabaseClient,
+  accountId: string
+): Promise<{
+  id: string;
+  display_name: string;
+  profile_data: Record<string, unknown>;
+} | null> {
+  const { data, error } = await supabase
+    .from("user_accounts")
+    .select("id, display_name, profile_data")
+    .eq("id", accountId)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return {
+    id: String(data.id),
+    display_name: String(data.display_name ?? "Student"),
+    profile_data:
+      typeof data.profile_data === "object" && data.profile_data !== null
+        ? (data.profile_data as Record<string, unknown>)
+        : {},
+  };
+}
+
 export async function getStudentProfile(
   supabase: SupabaseClient,
   userId: string
 ): Promise<StudentProfile | null> {
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const rawProfile = account.profile_data.profile as
+      | Partial<StudentProfile>
+      | undefined;
+    if (!rawProfile || typeof rawProfile.academicPercentage !== "number") {
+      return null;
+    }
+    return {
+      fullName: rawProfile.fullName || account.display_name,
+      currentEducation:
+        rawProfile.currentEducation ?? "Class 12 (CBSE / ISC / State Board)",
+      targetLevel:
+        rawProfile.targetLevel === "PG" || rawProfile.targetLevel === "PhD"
+          ? rawProfile.targetLevel
+          : "UG",
+      targetField: rawProfile.targetField ?? "CS/AI",
+      targetIntake: rawProfile.targetIntake ?? "Sept 2027",
+      academicPercentage: Number(rawProfile.academicPercentage ?? 0),
+      annualFamilyIncomeINR: Number(rawProfile.annualFamilyIncomeINR ?? 0),
+      hasPassport: Boolean(rawProfile.hasPassport),
+      examReadiness:
+        rawProfile.examReadiness === "Planned" ||
+        rawProfile.examReadiness === "Completed"
+          ? rawProfile.examReadiness
+          : "Not Started",
+      examScores: rawProfile.examScores ?? {},
+      profileStrength:
+        rawProfile.profileStrength ??
+        computeProfileStrength(rawProfile as StudentProfile),
+    };
+  }
+
   const { data, error } = await supabase
     .from("student_profiles")
     .select("*")
@@ -537,6 +598,35 @@ export async function upsertStudentProfile(
   userId: string,
   profile: StudentProfile
 ): Promise<{ error: string | null }> {
+  const profileWithStrength: StudentProfile = {
+    ...profile,
+    profileStrength: computeProfileStrength(profile),
+  };
+
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const { error: rpcErr } = await supabase.rpc("update_account_profile", {
+      p_id: userId,
+      p_profile: profileWithStrength,
+    });
+    if (!rpcErr) {
+      return { error: null };
+    }
+
+    const { error: updateErr } = await supabase
+      .from("user_accounts")
+      .update({
+        profile_data: {
+          ...account.profile_data,
+          profile: profileWithStrength,
+        },
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", userId);
+
+    return { error: updateErr ? updateErr.message : null };
+  }
+
   const richRow = mapProfileToRow(userId, profile);
   const { error } = await supabase
     .from("student_profiles")
@@ -608,6 +698,29 @@ export async function fetchUserShortlists(
   supabase: SupabaseClient,
   userId: string
 ): Promise<Record<string, UserShortlistEntry>> {
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const rawMap = account.profile_data.shortlists as
+      | Record<string, Record<string, unknown>>
+      | undefined;
+    if (!rawMap || typeof rawMap !== "object") {
+      return {};
+    }
+    const result: Record<string, UserShortlistEntry> = {};
+    for (const [sid, entry] of Object.entries(rawMap)) {
+      if (!entry || typeof entry !== "object") continue;
+      result[sid] = {
+        status: normalizeApplicationStatus(entry.status),
+        completedSteps: normalizeCompletedSteps(entry.completedSteps),
+        aiRoadmap: parseJsonField<AiRoadmapMilestone[] | null>(
+          entry.aiRoadmap,
+          null
+        ),
+      };
+    }
+    return result;
+  }
+
   const { data, error } = await supabase
     .from("user_shortlists")
     .select("*")
@@ -644,6 +757,31 @@ export async function fetchUserShortlistByScholarship(
   completedSteps: Record<string, boolean>;
   aiRoadmap: AiRoadmapMilestone[] | null;
 }> {
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const rawMap = account.profile_data.shortlists as
+      | Record<string, Record<string, unknown>>
+      | undefined;
+    const entry = rawMap?.[scholarshipId];
+    if (!entry) {
+      return {
+        shortlisted: false,
+        status: "Not Started",
+        completedSteps: {},
+        aiRoadmap: null,
+      };
+    }
+    return {
+      shortlisted: true,
+      status: normalizeApplicationStatus(entry.status),
+      completedSteps: normalizeCompletedSteps(entry.completedSteps),
+      aiRoadmap: parseJsonField<AiRoadmapMilestone[] | null>(
+        entry.aiRoadmap,
+        null
+      ),
+    };
+  }
+
   const { data, error } = await supabase
     .from("user_shortlists")
     .select("*")
@@ -681,6 +819,50 @@ export async function saveShortlist(
     aiRoadmap?: AiRoadmapMilestone[] | null;
   }
 ): Promise<{ error: string | null }> {
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const existingShortlists =
+      (account.profile_data.shortlists as Record<string, Record<string, unknown>>) ??
+      {};
+    const prevEntry = existingShortlists[scholarshipId];
+    const nextEntry = {
+      status: options?.status ?? prevEntry?.status ?? "Shortlisted",
+      completedSteps,
+      aiRoadmap:
+        options?.aiRoadmap !== undefined
+          ? options.aiRoadmap
+          : prevEntry?.aiRoadmap ?? null,
+      calculatedScore:
+        options?.calculatedScore ?? prevEntry?.calculatedScore ?? null,
+      chancesLabel: options?.chancesLabel ?? prevEntry?.chancesLabel ?? null,
+    };
+
+    const { error: rpcErr } = await supabase.rpc("upsert_account_shortlist", {
+      p_id: userId,
+      p_scholarship_id: scholarshipId,
+      p_entry: nextEntry,
+    });
+    if (!rpcErr) {
+      return { error: null };
+    }
+
+    const { error: updateErr } = await supabase
+      .from("user_accounts")
+      .update({
+        profile_data: {
+          ...account.profile_data,
+          shortlists: {
+            ...existingShortlists,
+            [scholarshipId]: nextEntry,
+          },
+        },
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", userId);
+
+    return { error: updateErr ? updateErr.message : null };
+  }
+
   const basePayload = {
     user_id: userId,
     scholarship_id: scholarshipId,
@@ -716,6 +898,34 @@ export async function removeShortlist(
   userId: string,
   scholarshipId: string
 ): Promise<{ error: string | null }> {
+  const account = await fetchUserAccountRecord(supabase, userId);
+  if (account) {
+    const { error: rpcErr } = await supabase.rpc("remove_account_shortlist", {
+      p_id: userId,
+      p_scholarship_id: scholarshipId,
+    });
+    if (!rpcErr) {
+      return { error: null };
+    }
+
+    const existingShortlists = {
+      ...((account.profile_data.shortlists as Record<string, unknown>) ?? {}),
+    };
+    delete existingShortlists[scholarshipId];
+    const { error: updateErr } = await supabase
+      .from("user_accounts")
+      .update({
+        profile_data: {
+          ...account.profile_data,
+          shortlists: existingShortlists,
+        },
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", userId);
+
+    return { error: updateErr ? updateErr.message : null };
+  }
+
   const { error } = await supabase
     .from("user_shortlists")
     .delete()

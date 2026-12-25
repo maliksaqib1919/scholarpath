@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { DashboardClient } from "@/components/DashboardClient";
 import { Navbar } from "@/components/Navbar";
+import { getUnifiedServerSession } from "@/lib/auth/session-server";
 import {
   fetchScholarships,
   fetchUserShortlists,
@@ -12,28 +13,28 @@ export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
+  const session = await getUnifiedServerSession(supabase);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login?next=/dashboard");
+  if (!session.effectiveUserId) {
+    redirect("/?next=/dashboard");
   }
 
   const [profile, { scholarships, error: scholarshipsError }, shortlists] =
     await Promise.all([
-      getStudentProfile(supabase, user.id),
+      getStudentProfile(supabase, session.effectiveUserId),
       fetchScholarships(supabase),
-      fetchUserShortlists(supabase, user.id),
+      fetchUserShortlists(supabase, session.effectiveUserId),
     ]);
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar initialUserEmail={user.email ?? null} />
+      <Navbar
+        initialAccount={session.account}
+        initialUserEmail={session.adminEmail}
+      />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <DashboardClient
-          userId={user.id}
+          userId={session.effectiveUserId}
           initialProfile={profile}
           scholarships={scholarships}
           scholarshipsError={scholarshipsError}

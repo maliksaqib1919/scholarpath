@@ -19,15 +19,24 @@ import {
   X,
 } from "lucide-react";
 import { isAdminEmail } from "@/lib/auth/admin";
+import {
+  clearLocalAccountSession,
+  syncLocalAccountCookiesIfMissing,
+} from "@/lib/auth/session-client";
 import { createClient } from "@/lib/supabase/client";
+import type { UserAccountSession } from "@/lib/types";
 
 interface NavbarProps {
+  initialAccount?: UserAccountSession | null;
   initialUserEmail?: string | null;
 }
 
-export function Navbar({ initialUserEmail }: NavbarProps) {
+export function Navbar({ initialAccount, initialUserEmail }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const [account, setAccount] = useState<UserAccountSession | null>(
+    initialAccount ?? null
+  );
   const [userEmail, setUserEmail] = useState<string | null | undefined>(
     initialUserEmail
   );
@@ -35,6 +44,15 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    setAccount(initialAccount ?? null);
+  }, [initialAccount]);
+
+  useEffect(() => {
+    const restored = syncLocalAccountCookiesIfMissing();
+    if (restored && !initialAccount) {
+      setAccount(restored);
+    }
+
     const supabase = createClient();
 
     if (initialUserEmail === undefined) {
@@ -54,7 +72,7 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
     return () => {
       subscription.unsubscribe();
     };
-  }, [initialUserEmail]);
+  }, [initialAccount, initialUserEmail]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -63,11 +81,13 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
+      clearLocalAccountSession();
       const supabase = createClient();
-      await supabase.auth.signOut();
+      await supabase.auth.signOut().catch(() => null);
+      setAccount(null);
       setUserEmail(null);
       setMobileMenuOpen(false);
-      router.push("/login");
+      router.push("/");
       router.refresh();
     } finally {
       setLoggingOut(false);
@@ -125,13 +145,19 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
       : []),
   ];
 
-  const isLoggedIn = Boolean(userEmail);
+  const adminActive = isAdminEmail(userEmail);
+  const isLoggedIn = Boolean(account || adminActive);
+  const displayHandle = account
+    ? `@${account.username}`
+    : adminActive
+    ? userEmail
+    : null;
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
-          href={isLoggedIn ? "/dashboard" : "/login"}
+          href={isLoggedIn ? "/dashboard" : "/"}
           className="flex min-w-0 items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-90"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
@@ -174,14 +200,24 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
                 );
               })}
 
-              <span className="hidden max-w-[140px] truncate rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-600 xl:inline-block">
-                {userEmail}
-              </span>
+              {displayHandle && (
+                <span
+                  title={
+                    account
+                      ? `${account.displayName} (@${account.username} — permanent)`
+                      : displayHandle
+                  }
+                  className="hidden max-w-[155px] truncate rounded-lg bg-indigo-50 px-2.5 py-1.5 font-mono text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200 xl:inline-block"
+                >
+                  {displayHandle}
+                </span>
+              )}
 
               <button
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
+                title="Switch Account / Logout"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60 lg:text-sm"
               >
                 {loggingOut ? (
@@ -189,17 +225,19 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
                 ) : (
                   <LogOut className="h-4 w-4" />
                 )}
-                <span>Logout</span>
+                <span>Switch Account / Logout</span>
               </button>
             </>
           ) : (
+            pathname !== "/" &&
+            pathname !== "/auth" &&
             pathname !== "/login" && (
               <Link
-                href="/login"
+                href="/auth"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
               >
                 <LogIn className="h-4 w-4" />
-                <span>Sign In</span>
+                <span>Get Started</span>
               </Link>
             )
           )}
@@ -222,13 +260,15 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
               )}
             </button>
           ) : (
+            pathname !== "/" &&
+            pathname !== "/auth" &&
             pathname !== "/login" && (
               <Link
-                href="/login"
+                href="/auth"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
               >
                 <LogIn className="h-4 w-4" />
-                <span>Sign In</span>
+                <span>Get Started</span>
               </Link>
             )
           )}
@@ -238,8 +278,18 @@ export function Navbar({ initialUserEmail }: NavbarProps) {
       {/* Slide-Down Mobile Menu (< md) */}
       {isLoggedIn && mobileMenuOpen && (
         <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-3 shadow-lg md:hidden">
-          <div className="mb-3 truncate rounded-xl bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
-            Signed in as <strong className="text-slate-900">{userEmail}</strong>
+          <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
+            <span className="truncate">
+              Signed in as{" "}
+              <strong className="text-slate-900">
+                {account ? account.displayName : userEmail}
+              </strong>
+            </span>
+            {account && (
+              <span className="shrink-0 rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-[11px] font-bold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                @{account.username}
+              </span>
+            )}
           </div>
 
           <div className="flex flex-col gap-1.5">

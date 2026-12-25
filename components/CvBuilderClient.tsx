@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -10,6 +10,7 @@ import {
   Lightbulb,
   Loader2,
   Printer,
+  Save,
   Sparkles,
 } from "lucide-react";
 import type {
@@ -18,13 +19,22 @@ import type {
   GeneratedCv,
 } from "@/app/api/ai/generate-cv/route";
 import { DEFAULT_SAMPLE_PROFILE } from "@/lib/storage";
-import type { Scholarship, StudentProfile } from "@/lib/types";
+import { saveAccountCvData } from "@/lib/supabase/accounts";
+import { createClient } from "@/lib/supabase/client";
+import type {
+  AccountCvSnapshot,
+  Scholarship,
+  StudentProfile,
+} from "@/lib/types";
 
 interface CvBuilderClientProps {
   scholarships: Scholarship[];
   initialProfile: StudentProfile | null;
+  accountId: string | null;
   userEmail: string | null;
+  username?: string | null;
   initialScholarshipSlug: string | null;
+  initialSavedCv?: AccountCvSnapshot | null;
 }
 
 const EUROPASS_COUNTRIES = new Set([
@@ -52,22 +62,25 @@ function detectFormatForCountry(country?: string): CvFormatStyle {
 export function CvBuilderClient({
   scholarships,
   initialProfile,
+  accountId,
   userEmail,
+  username,
   initialScholarshipSlug,
+  initialSavedCv,
 }: CvBuilderClientProps) {
   const profile = initialProfile ?? DEFAULT_SAMPLE_PROFILE;
 
   const initialScholarship = useMemo(() => {
-    if (!initialScholarshipSlug) return scholarships[0] ?? null;
+    const preferredSlug = initialScholarshipSlug || initialSavedCv?.selectedSlug;
+    if (!preferredSlug) return scholarships[0] ?? null;
     return (
       scholarships.find(
-        (s) =>
-          s.slug === initialScholarshipSlug || s.id === initialScholarshipSlug
+        (s) => s.slug === preferredSlug || s.id === preferredSlug
       ) ??
       scholarships[0] ??
       null
     );
-  }, [scholarships, initialScholarshipSlug]);
+  }, [scholarships, initialScholarshipSlug, initialSavedCv]);
 
   const [selectedSlug, setSelectedSlug] = useState<string>(
     initialScholarship?.slug ?? ""
@@ -80,33 +93,117 @@ export function CvBuilderClient({
     [scholarships, selectedSlug]
   );
 
-  const [formatStyle, setFormatStyle] = useState<CvFormatStyle>(() =>
-    detectFormatForCountry(initialScholarship?.country)
-  );
-
-  const [details, setDetails] = useState<CvInputDetails>({
-    fullName: profile.fullName || (userEmail ? userEmail.split("@")[0] : "Aarav Sharma"),
-    email: userEmail || "aarav.sharma@example.com",
-    phone: "+91 98100 XXXXX",
-    location: "New Delhi, India",
-    institution: profile.currentEducation,
-    gradeSummary: `${profile.academicPercentage}% Aggregate`,
-    coursework: "Linear Algebra, Data Structures, Machine Learning, Calculus",
-    projects:
-      "ScholarPath AI Matcher — Built a 2-layer scholarship scoring engine using TypeScript and Postgres, processing 70+ global programs.\nSmart Bus Telemetry — Designed IoT route ETA predictor reducing wait uncertainty by 22% across 15 campus routes.",
-    experience:
-      "Summer Research Intern, IIIT Lab — Evaluated LLM retrieval accuracy across 1,200 queries, cutting latency by 30%.",
-    awards:
-      "CBSE Academic Merit Certificate (Top 2%)\nRegional Smart India Hackathon Finalist (2026)",
-    skills: "Python, TypeScript, React, Next.js, SQL, PyTorch, Git, LaTeX",
-    languages: "English (C1 / IELTS Ready), Hindi (Native)",
+  const [formatStyle, setFormatStyle] = useState<CvFormatStyle>(() => {
+    const saved = initialSavedCv?.formatStyle;
+    if (saved === "EUROPASS" || saved === "US_ATS" || saved === "UK_ACADEMIC") {
+      return saved;
+    }
+    return detectFormatForCountry(initialScholarship?.country);
   });
 
-  const [cv, setCv] = useState<GeneratedCv | null>(null);
+  const savedDetails = initialSavedCv?.details as Partial<CvInputDetails> | undefined;
+  const [details, setDetails] = useState<CvInputDetails>({
+    fullName:
+      savedDetails?.fullName ||
+      profile.fullName ||
+      (userEmail ? userEmail.split("@")[0] : "Aarav Sharma"),
+    email:
+      savedDetails?.email ||
+      userEmail ||
+      (username ? `${username}@scholarpath.student` : "aarav.sharma@example.com"),
+    phone: savedDetails?.phone || "+91 98100 XXXXX",
+    location: savedDetails?.location || "New Delhi, India",
+    institution: savedDetails?.institution || profile.currentEducation,
+    gradeSummary:
+      savedDetails?.gradeSummary || `${profile.academicPercentage}% Aggregate`,
+    coursework:
+      savedDetails?.coursework ||
+      "Linear Algebra, Data Structures, Machine Learning, Calculus",
+    projects:
+      savedDetails?.projects ||
+      "ScholarPath AI Matcher — Built a 2-layer scholarship scoring engine using TypeScript and Postgres, processing 70+ global programs.\nSmart Bus Telemetry — Designed IoT route ETA predictor reducing wait uncertainty by 22% across 15 campus routes.",
+    experience:
+      savedDetails?.experience ||
+      "Summer Research Intern, IIIT Lab — Evaluated LLM retrieval accuracy across 1,200 queries, cutting latency by 30%.",
+    awards:
+      savedDetails?.awards ||
+      "CBSE Academic Merit Certificate (Top 2%)\nRegional Smart India Hackathon Finalist (2026)",
+    skills:
+      savedDetails?.skills ||
+      "Python, TypeScript, React, Next.js, SQL, PyTorch, Git, LaTeX",
+    languages:
+      savedDetails?.languages || "English (C1 / IELTS Ready), Hindi (Native)",
+  });
+
+  const [cv, setCv] = useState<GeneratedCv | null>(
+    (initialSavedCv?.generatedCv as GeneratedCv | undefined) ?? null
+  );
   const [cvSource, setCvSource] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [savingCv, setSavingCv] = useState(false);
+  const [cvSavedText, setCvSavedText] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
+
+  const persistCvSnapshot = async (
+    nextDetails: CvInputDetails,
+    nextCv: GeneratedCv | null,
+    nextFormat: CvFormatStyle,
+    nextSlug: string
+  ) => {
+    const snapshot: AccountCvSnapshot = {
+      details: nextDetails as unknown as Record<string, string>,
+      generatedCv: nextCv ?? undefined,
+      formatStyle: nextFormat,
+      selectedSlug: nextSlug,
+    };
+
+    if (typeof window !== "undefined" && accountId) {
+      try {
+        window.localStorage.setItem(
+          `scholarpath_cv_v1_${accountId}`,
+          JSON.stringify(snapshot)
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    if (accountId) {
+      setSavingCv(true);
+      const supabase = createClient();
+      const { error: saveErr } = await saveAccountCvData(
+        supabase,
+        accountId,
+        snapshot
+      );
+      setSavingCv(false);
+      if (!saveErr) {
+        setCvSavedText(username ? `Saved to @${username}` : "CV saved");
+        setTimeout(() => setCvSavedText(null), 2500);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (initialSavedCv || !accountId || typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem(`scholarpath_cv_v1_${accountId}`);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as AccountCvSnapshot;
+      if (parsed.details) {
+        setDetails((prev) => ({
+          ...prev,
+          ...(parsed.details as Partial<CvInputDetails>),
+        }));
+      }
+      if (parsed.generatedCv) {
+        setCv(parsed.generatedCv as GeneratedCv);
+      }
+    } catch {
+      // Ignore parse errors
+    }
+  }, [accountId, initialSavedCv]);
 
   const handleScholarshipChange = (nextSlug: string) => {
     setSelectedSlug(nextSlug);
@@ -143,6 +240,7 @@ export function CvBuilderClient({
       setCv(data.cv);
       setCvSource(data.source ?? null);
       setMobileView("preview");
+      await persistCvSnapshot(details, data.cv, formatStyle, selectedSlug);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Network error generating CV."
@@ -260,6 +358,22 @@ export function CvBuilderClient({
                 Generate Tailored CV
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            disabled={savingCv}
+            onClick={() =>
+              persistCvSnapshot(details, cv, formatStyle, selectedSlug)
+            }
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/40 disabled:opacity-60 sm:text-sm"
+          >
+            {savingCv ? (
+              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+            ) : (
+              <Save className="h-4 w-4 text-indigo-600" />
+            )}
+            {cvSavedText ? cvSavedText : "Save CV"}
           </button>
 
           <button

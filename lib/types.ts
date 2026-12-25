@@ -266,7 +266,9 @@ export type CommunityCategory =
 export interface CommunityPost {
   id: string;
   user_id: string | null;
+  user_account_id?: string | null;
   author_name: string;
+  author_username?: string | null;
   author_badge: string;
   title: string;
   content: string;
@@ -282,9 +284,30 @@ export interface CommunityComment {
   id: string;
   post_id: string;
   user_id: string | null;
+  user_account_id?: string | null;
   author_name: string;
+  author_username?: string | null;
   content: string;
   created_at: string;
+}
+
+export interface AccountCvSnapshot {
+  details?: Record<string, string>;
+  generatedCv?: unknown;
+  formatStyle?: string;
+  selectedSlug?: string;
+}
+
+export interface AccountProfileData {
+  profile?: StudentProfile;
+  shortlists?: Record<string, UserShortlistEntry>;
+  cv?: AccountCvSnapshot;
+}
+
+export interface UserAccountSession {
+  id: string;
+  username: string;
+  displayName: string;
 }
 
 

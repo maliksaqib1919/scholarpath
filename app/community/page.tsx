@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { CommunityClient } from "@/components/CommunityClient";
 import { Navbar } from "@/components/Navbar";
-import { isAdminEmail } from "@/lib/auth/admin";
+import { getUnifiedServerSession } from "@/lib/auth/session-server";
 import { fetchCommunityFeed } from "@/lib/supabase/community";
 import { getStudentProfile } from "@/lib/supabase/db";
 import { createClient } from "@/lib/supabase/server";
@@ -10,22 +10,20 @@ export const dynamic = "force-dynamic";
 
 export default async function CommunityPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const session = await getUnifiedServerSession(supabase);
 
-  if (!user) {
-    redirect("/login?next=/community");
+  if (!session.effectiveUserId) {
+    redirect("/?next=/community");
   }
 
   const [profile, feed] = await Promise.all([
-    getStudentProfile(supabase, user.id),
-    fetchCommunityFeed(supabase, user.id),
+    getStudentProfile(supabase, session.effectiveUserId),
+    fetchCommunityFeed(supabase, session.effectiveUserId),
   ]);
 
-  const fallbackName = user.email ? user.email.split("@")[0] : "Student";
-  const authorName = profile?.fullName?.trim() || fallbackName;
-  const authorBadge = isAdminEmail(user.email)
+  const authorName =
+    profile?.fullName?.trim() || session.displayName || "Student";
+  const authorBadge = session.isAdmin
     ? "Admin"
     : profile?.targetLevel
     ? `${profile.targetLevel} Applicant`
@@ -33,14 +31,19 @@ export default async function CommunityPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar initialUserEmail={user.email ?? null} />
+      <Navbar
+        initialAccount={session.account}
+        initialUserEmail={session.adminEmail}
+      />
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <CommunityClient
           initialPosts={feed.posts}
           migrationPending={feed.migrationPending}
           initialError={feed.error}
-          currentUserId={user.id}
-          currentUserEmail={user.email ?? null}
+          currentUserId={session.effectiveUserId}
+          currentAccountId={session.account?.id ?? null}
+          currentUsername={session.username}
+          currentUserEmail={session.adminEmail}
           authorName={authorName}
           authorBadge={authorBadge}
         />

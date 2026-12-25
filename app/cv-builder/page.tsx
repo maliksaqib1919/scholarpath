@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { CvBuilderClient } from "@/components/CvBuilderClient";
 import { Navbar } from "@/components/Navbar";
+import { getUnifiedServerSession } from "@/lib/auth/session-server";
+import { fetchAccountCvData } from "@/lib/supabase/accounts";
 import { fetchScholarships, getStudentProfile } from "@/lib/supabase/db";
 import { createClient } from "@/lib/supabase/server";
 
@@ -15,29 +17,35 @@ export default async function CvBuilderPage({
 }: CvBuilderPageProps) {
   const { scholarship: scholarshipSlug } = await searchParams;
   const supabase = await createClient();
+  const session = await getUnifiedServerSession(supabase);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login?next=/cv-builder");
+  if (!session.effectiveUserId) {
+    redirect("/?next=/cv-builder");
   }
 
-  const [profile, { scholarships }] = await Promise.all([
-    getStudentProfile(supabase, user.id),
+  const [profile, { scholarships }, savedCv] = await Promise.all([
+    getStudentProfile(supabase, session.effectiveUserId),
     fetchScholarships(supabase),
+    session.account
+      ? fetchAccountCvData(supabase, session.account.id)
+      : Promise.resolve(null),
   ]);
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar initialUserEmail={user.email ?? null} />
+      <Navbar
+        initialAccount={session.account}
+        initialUserEmail={session.adminEmail}
+      />
       <main className="cv-print-container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <CvBuilderClient
           scholarships={scholarships}
           initialProfile={profile}
-          userEmail={user.email ?? null}
+          accountId={session.effectiveUserId}
+          userEmail={session.adminEmail}
+          username={session.username}
           initialScholarshipSlug={scholarshipSlug ?? null}
+          initialSavedCv={savedCv}
         />
       </main>
     </div>

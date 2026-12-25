@@ -196,7 +196,9 @@ export async function fetchCommunityFeed(
     return {
       id,
       user_id: r.user_id ? String(r.user_id) : null,
+      user_account_id: r.user_account_id ? String(r.user_account_id) : null,
       author_name: String(r.author_name ?? "Student"),
+      author_username: r.author_username ? String(r.author_username) : null,
       author_badge: String(r.author_badge ?? "Applicant"),
       title: String(r.title ?? ""),
       content: String(r.content ?? ""),
@@ -216,7 +218,9 @@ export async function createCommunityPost(
   supabase: SupabaseClient,
   input: {
     userId: string;
+    userAccountId?: string | null;
     authorName: string;
+    authorUsername?: string | null;
     authorBadge: string;
     title: string;
     content: string;
@@ -224,19 +228,45 @@ export async function createCommunityPost(
     countryTag: string | null;
   }
 ): Promise<{ post: CommunityPost | null; error: string | null }> {
-  const { data, error } = await supabase
+  const richPayload = {
+    user_id: input.userId,
+    user_account_id: input.userAccountId ?? null,
+    author_name: input.authorName,
+    author_username: input.authorUsername ?? null,
+    author_badge: input.authorBadge,
+    title: input.title,
+    content: input.content,
+    category: input.category,
+    country_tag: input.countryTag,
+  };
+
+  let { data, error } = await supabase
     .from("community_posts")
-    .insert({
-      user_id: input.userId,
-      author_name: input.authorName,
-      author_badge: input.authorBadge,
-      title: input.title,
-      content: input.content,
-      category: input.category,
-      country_tag: input.countryTag,
-    })
+    .insert(richPayload)
     .select("*")
     .single();
+
+  if (
+    error &&
+    (error.message.includes("user_account_id") ||
+      error.message.includes("author_username"))
+  ) {
+    const fallback = await supabase
+      .from("community_posts")
+      .insert({
+        user_id: input.userId,
+        author_name: input.authorName,
+        author_badge: input.authorBadge,
+        title: input.title,
+        content: input.content,
+        category: input.category,
+        country_tag: input.countryTag,
+      })
+      .select("*")
+      .single();
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error || !data) {
     return { post: null, error: error?.message ?? "Failed to create post." };
@@ -247,7 +277,9 @@ export async function createCommunityPost(
     post: {
       id: String(r.id),
       user_id: r.user_id ? String(r.user_id) : null,
+      user_account_id: r.user_account_id ? String(r.user_account_id) : null,
       author_name: String(r.author_name),
+      author_username: r.author_username ? String(r.author_username) : null,
       author_badge: String(r.author_badge),
       title: String(r.title),
       content: String(r.content),
@@ -277,7 +309,8 @@ export async function toggleCommunityUpvote(
   supabase: SupabaseClient,
   postId: string,
   userId: string,
-  currentlyUpvoted: boolean
+  currentlyUpvoted: boolean,
+  userAccountId?: string | null
 ): Promise<{ error: string | null }> {
   if (currentlyUpvoted) {
     const { error } = await supabase
@@ -288,9 +321,19 @@ export async function toggleCommunityUpvote(
     return { error: error ? error.message : null };
   }
 
-  const { error } = await supabase
-    .from("community_upvotes")
-    .insert({ post_id: postId, user_id: userId });
+  let { error } = await supabase.from("community_upvotes").insert({
+    post_id: postId,
+    user_id: userId,
+    user_account_id: userAccountId ?? null,
+  });
+
+  if (error && error.message.includes("user_account_id")) {
+    const fallback = await supabase
+      .from("community_upvotes")
+      .insert({ post_id: postId, user_id: userId });
+    error = fallback.error;
+  }
+
   return { error: error ? error.message : null };
 }
 
@@ -319,7 +362,9 @@ export async function fetchPostComments(
       id: String(r.id),
       post_id: String(r.post_id),
       user_id: r.user_id ? String(r.user_id) : null,
+      user_account_id: r.user_account_id ? String(r.user_account_id) : null,
       author_name: String(r.author_name ?? "Student"),
+      author_username: r.author_username ? String(r.author_username) : null,
       content: String(r.content ?? ""),
       created_at: String(r.created_at ?? new Date().toISOString()),
     };
@@ -333,20 +378,43 @@ export async function createPostComment(
   input: {
     postId: string;
     userId: string;
+    userAccountId?: string | null;
     authorName: string;
+    authorUsername?: string | null;
     content: string;
   }
 ): Promise<{ comment: CommunityComment | null; error: string | null }> {
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from("community_comments")
     .insert({
       post_id: input.postId,
       user_id: input.userId,
+      user_account_id: input.userAccountId ?? null,
       author_name: input.authorName,
+      author_username: input.authorUsername ?? null,
       content: input.content,
     })
     .select("*")
     .single();
+
+  if (
+    error &&
+    (error.message.includes("user_account_id") ||
+      error.message.includes("author_username"))
+  ) {
+    const fallback = await supabase
+      .from("community_comments")
+      .insert({
+        post_id: input.postId,
+        user_id: input.userId,
+        author_name: input.authorName,
+        content: input.content,
+      })
+      .select("*")
+      .single();
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error || !data) {
     return { comment: null, error: error?.message ?? "Failed to post reply." };
@@ -358,7 +426,9 @@ export async function createPostComment(
       id: String(r.id),
       post_id: String(r.post_id),
       user_id: r.user_id ? String(r.user_id) : null,
+      user_account_id: r.user_account_id ? String(r.user_account_id) : null,
       author_name: String(r.author_name),
+      author_username: r.author_username ? String(r.author_username) : null,
       content: String(r.content),
       created_at: String(r.created_at),
     },

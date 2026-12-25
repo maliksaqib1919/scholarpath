@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { UniversitiesClient } from "@/components/UniversitiesClient";
+import { getUnifiedServerSession } from "@/lib/auth/session-server";
 import {
   fetchScholarships,
   fetchUniversities,
@@ -12,26 +13,27 @@ export const dynamic = "force-dynamic";
 
 export default async function UniversitiesPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const session = await getUnifiedServerSession(supabase);
 
-  if (!user) {
-    redirect("/login?next=/universities");
+  if (!session.effectiveUserId) {
+    redirect("/?next=/universities");
   }
 
   const [profile, { universities }, { scholarships }] = await Promise.all([
-    getStudentProfile(supabase, user.id),
+    getStudentProfile(supabase, session.effectiveUserId),
     fetchUniversities(supabase),
     fetchScholarships(supabase),
   ]);
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar initialUserEmail={user.email ?? null} />
+      <Navbar
+        initialAccount={session.account}
+        initialUserEmail={session.adminEmail}
+      />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <UniversitiesClient
-          userId={user.id}
+          userId={session.effectiveUserId}
           initialProfile={profile}
           universities={universities}
           scholarships={scholarships}
