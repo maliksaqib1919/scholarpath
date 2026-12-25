@@ -267,16 +267,12 @@ export function UsernameEntryScreen({
                       maxLength={60}
                       value={nameInput}
                       onChange={(e) => setNameInput(e.target.value)}
-                      placeholder="e.g., Malik Saqib"
+                      placeholder="Your full name"
                       className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
                     />
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-500">
-                    We&apos;ll instantly generate a permanent unique handle like{" "}
-                    <span className="font-mono font-semibold text-slate-700">
-                      @malik_4821
-                    </span>
-                    .
+                    We&apos;ll instantly generate a permanent unique username for your account.
                   </p>
                 </div>
 
@@ -312,7 +308,7 @@ export function UsernameEntryScreen({
                       required
                       value={usernameInput}
                       onChange={(e) => setUsernameInput(e.target.value)}
-                      placeholder="malik_4821"
+                      placeholder="Enter your username"
                       autoCapitalize="none"
                       autoCorrect="off"
                       className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3.5 font-mono text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
