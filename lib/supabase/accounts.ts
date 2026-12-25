@@ -110,7 +110,7 @@ export async function findAccountByUsername(
     return {
       account: null,
       profileData: {},
-      error: "Please enter a valid permanent username (at least 3 characters).",
+      error: "Please enter a valid permanent username.",
     };
   }
 

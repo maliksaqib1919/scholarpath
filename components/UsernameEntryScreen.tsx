@@ -272,7 +272,8 @@ export function UsernameEntryScreen({
                     />
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-500">
-                    We&apos;ll instantly generate a permanent unique username for your account.
+                    We&apos;ll instantly generate a permanent unique username for
+                    your account.
                   </p>
                 </div>
 
